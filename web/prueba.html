@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prueba de datos · Mars Site Navigator</title>
+  <style>
+    :root{color-scheme:dark;--bg:#05070a;--panel:#0c1118;--line:#25323e;--text:#eaf5ff;--muted:#93a7b9;--cyan:#00f0ff;--orange:#ff7b00;--green:#83e4a0;--red:#ff9587}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}main{width:min(850px,calc(100% - 2rem));margin:3rem auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.4rem}h1{margin:0;font-size:1.5rem}p{color:var(--muted)}#resultado{font-size:2.2rem;font-weight:750;color:var(--cyan);margin:.5rem 0}.ok{color:var(--green)}.error{color:var(--red)}table{width:100%;border-collapse:collapse;margin-top:1rem}td{padding:.55rem .3rem;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}.fuente{font-size:.82rem;color:var(--muted)}a{color:var(--cyan)}
+  </style>
+</head>
+<body><main><section class="panel">
+  <h1>Prueba de consistencia de Mars Site Navigator</h1>
+  <p>Compara series exportadas con valores reproducidos por los módulos Python de geometría solar, resumen anual, visibilidad de la Tierra y efemérides.</p>
+  <div id="resultado" aria-live="polite">Cargando…</div><p id="estado"></p>
+  <table><tbody id="checks"></tbody></table>
+  <p class="fuente">Las referencias Python se vuelven a verificar en <a href="../tests/test_web.py">tests/test_web.py</a>.</p>
+</section></main>
+<script>
+"use strict";
+const tol=1e-8, filas=[];let pasaron=0;
+const fmt=x=>new Intl.NumberFormat("es",{maximumFractionDigits:8}).format(x);
+function comprobar(nombre,actual,esperado,tolerancia=tol){
+  const ok=Number.isFinite(actual)&&Number.isFinite(esperado)&&Math.abs(actual-esperado)<=tolerancia;
+  pasaron+=Number(ok);filas.push({nombre,actual,esperado,ok});
+}
+function comprobarFecha(nombre,actual,esperada){const ok=actual===esperada;pasaron+=Number(ok);filas.push({nombre,actual,esperado:esperada,ok});}
+async function ejecutar(){
+  const [sitios,enlace,pases]=await Promise.all(["sitios.json","enlace.json","pases.json"].map(n=>fetch(`datos/${n}`).then(r=>{if(!r.ok)throw Error(`No se pudo leer datos/${n}`);return r.json();})));
+  for(const [nombre,sitio] of Object.entries(sitios.sitios)){
+    const dia=sitio.soles[0],ref=sitio.validacion_python;
+    comprobar(`${nombre} · horas de Sol geométricas`,dia.horas_sol_geometrico,ref.horas_sol_geometrico);
+    comprobar(`${nombre} · irradiancia geométrica`,dia.irradiancia_horizontal_geometrica_wm2,ref.irradiancia_geometrica_wm2);
+    comprobar(`${nombre} · horas de Sol MOLA`,dia.horas_sol_mola,ref.horas_sol_mola);
+    comprobar(`${nombre} · irradiancia MOLA`,dia.irradiancia_horizontal_mola_wm2,ref.irradiancia_mola_wm2);
+    comprobar(`${nombre} · Tierra geométrica visible`,dia.horas_tierra_geometrico,ref.horas_tierra_geometrico);
+    comprobar(`${nombre} · Tierra visible con MOLA`,dia.horas_tierra_mola,ref.horas_tierra_mola);
+  }
+  for(const [fecha,ref] of Object.entries(enlace.validacion_python)){
+    const dato=enlace.muestras.find(x=>x.fecha_utc===fecha);
+    comprobar(`${fecha} · distancia`,dato.distancia_ua,ref.distancia_ua);
+    comprobar(`${fecha} · demora de luz`,dato.minutos_luz,ref.minutos_luz);
+    comprobar(`${fecha} · ángulo Sol–Tierra`,dato.angulo_sol_tierra_grados,ref.angulo_sol_tierra_grados);
+  }
+  const ventanas={MRO:["2026-06-01T00:00:00","2026-07-01T00:00:00"],ODYSSEY:["2026-11-01T00:00:00","2026-12-01T00:00:00"],TGO:["2026-08-20T00:00:00","2026-09-19T00:00:00"]};
+  for(const [nave,[inicio,fin]] of Object.entries(ventanas)){
+    comprobarFecha(`${nave} · inicio de ventana`,pases.pases_por_nave[nave].ventana_utc.inicio,inicio);
+    comprobarFecha(`${nave} · fin exclusivo de ventana`,pases.pases_por_nave[nave].ventana_utc.fin_exclusivo,fin);
+  }
+  const total=filas.length,res=document.querySelector("#resultado");res.textContent=`${pasaron}/${total}`;res.className=pasaron===total?"ok":"error";
+  document.querySelector("#estado").textContent=pasaron===total?"Todos los valores coinciden.":`${total-pasaron} comprobaciones necesitan revisión.`;
+  document.querySelector("#checks").innerHTML=filas.map(f=>`<tr><td>${f.nombre}</td><td class="${f.ok?"ok":"error"}">${f.ok?"OK":`actual ${fmt(f.actual)} · esperado ${fmt(f.esperado)}`}</td></tr>`).join("");
+}
+ejecutar().catch(e=>{document.querySelector("#resultado").textContent="Error";document.querySelector("#resultado").className="error";document.querySelector("#estado").textContent=e.message;});
+</script></body></html>
