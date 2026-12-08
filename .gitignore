@@ -1,4 +1,5 @@
 data/kernels/
+data/mola/
 __pycache__/
 .venv/
 *.pyc
