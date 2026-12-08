@@ -1,0 +1,446 @@
+{
+  "tipo": "enlace_tierra_marte",
+  "supuestos": [
+    "Año marciano iniciado el 2028-03-12; se muestrea un sol de cada tres con 144 muestras por sol.",
+    "Geometría sin atmósfera; la radiación usa los tres escenarios fijos de polvo Appelbaum y Flood.",
+    "Horizonte real MOLA desde 2 m de altura y radio esférico medio de Marte; no se aplica factor de vista del cielo a la luz difusa.",
+    "Las horas de Tierra visible se muestrean cada 600 s dentro de cada sol mostrado.",
+    "El enlace Tierra-Marte usa muestras mensuales entre 2026 y 2030; las ventanas de pases son propias de cada nave."
+  ],
+  "fuentes": [
+    {
+      "nombre": "The Planetary Society · Mars Calendar",
+      "url": "https://www.planetary.org/articles/mars-calendar"
+    },
+    {
+      "nombre": "Appelbaum y Flood · NASA TM-102299",
+      "url": "https://ntrs.nasa.gov/citations/19890018252"
+    },
+    {
+      "nombre": "JPL Horizons",
+      "url": "https://ssd.jpl.nasa.gov/horizons/app.html"
+    },
+    {
+      "nombre": "NASA · Mars Relay Network",
+      "url": "https://science.nasa.gov/mars/"
+    },
+    {
+      "nombre": "ESA · Perseverance en Jezero",
+      "url": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/"
+    },
+    {
+      "nombre": "NASA PIA26476",
+      "url": "https://photojournal.jpl.nasa.gov/catalog/PIA26476"
+    },
+    {
+      "nombre": "DLR · Jezero crater",
+      "url": "https://www.dlr.de/en/latest/news/2020/03/20200929_perseverance-landing-site-jezero-crater"
+    },
+    {
+      "nombre": "NASA · November 2023 solar conjunction",
+      "url": "https://science.nasa.gov/solar-system/skywatching/"
+    }
+  ],
+  "generado_utc": "2026-12-08T23:18:33Z",
+  "periodo": {
+    "desde": "2026-01-01",
+    "hasta_exclusivo": "2031-01-01",
+    "paso": "mensual"
+  },
+  "muestras": [
+    {
+      "fecha_utc": "2026-01-01",
+      "distancia_ua": 2.4106790849358393,
+      "minutos_luz": 20.049006594612532,
+      "angulo_sol_tierra_grados": 1.5853879610622705
+    },
+    {
+      "fecha_utc": "2026-02-01",
+      "distancia_ua": 2.3787670750711283,
+      "minutos_luz": 19.783602501540575,
+      "angulo_sol_tierra_grados": 3.8586271484162764
+    },
+    {
+      "fecha_utc": "2026-03-01",
+      "distancia_ua": 2.34130508427851,
+      "minutos_luz": 19.472040624581535,
+      "angulo_sol_tierra_grados": 8.340957233363845
+    },
+    {
+      "fecha_utc": "2026-04-01",
+      "distancia_ua": 2.295059118122652,
+      "minutos_luz": 19.087424652166558,
+      "angulo_sol_tierra_grados": 13.042134934319579
+    },
+    {
+      "fecha_utc": "2026-05-01",
+      "distancia_ua": 2.2454762156610593,
+      "minutos_luz": 18.675056226752954,
+      "angulo_sol_tierra_grados": 17.334696812613387
+    },
+    {
+      "fecha_utc": "2026-06-01",
+      "distancia_ua": 2.1841284701603128,
+      "minutos_luz": 18.16484258537903,
+      "angulo_sol_tierra_grados": 21.561386586636136
+    },
+    {
+      "fecha_utc": "2026-07-01",
+      "distancia_ua": 2.1065916484060825,
+      "minutos_luz": 17.519988502398824,
+      "angulo_sol_tierra_grados": 25.500400527993822
+    },
+    {
+      "fecha_utc": "2026-08-01",
+      "distancia_ua": 1.997606114377712,
+      "minutos_luz": 16.61358345491391,
+      "angulo_sol_tierra_grados": 29.411157879539935
+    },
+    {
+      "fecha_utc": "2026-09-01",
+      "distancia_ua": 1.8501334814800348,
+      "minutos_luz": 15.387090966566337,
+      "angulo_sol_tierra_grados": 33.04310932185303
+    },
+    {
+      "fecha_utc": "2026-10-01",
+      "distancia_ua": 1.6655250416504288,
+      "minutos_luz": 13.85174938970796,
+      "angulo_sol_tierra_grados": 35.99663112798594
+    },
+    {
+      "fecha_utc": "2026-11-01",
+      "distancia_ua": 1.4325844201514408,
+      "minutos_luz": 11.914441315078586,
+      "angulo_sol_tierra_grados": 37.813855691754355
+    },
+    {
+      "fecha_utc": "2026-12-01",
+      "distancia_ua": 1.1775487456408502,
+      "minutos_luz": 9.793374287917493,
+      "angulo_sol_tierra_grados": 37.086923551431475
+    },
+    {
+      "fecha_utc": "2027-01-01",
+      "distancia_ua": 0.9138591280846143,
+      "minutos_luz": 7.600334611109356,
+      "angulo_sol_tierra_grados": 31.001826907223094
+    },
+    {
+      "fecha_utc": "2027-02-01",
+      "distancia_ua": 0.7178856461194683,
+      "minutos_luz": 5.970472861015412,
+      "angulo_sol_tierra_grados": 14.996694142836745
+    },
+    {
+      "fecha_utc": "2027-03-01",
+      "distancia_ua": 0.6869769146453627,
+      "minutos_luz": 5.713412779883981,
+      "angulo_sol_tierra_grados": 8.10543349217833
+    },
+    {
+      "fecha_utc": "2027-04-01",
+      "distancia_ua": 0.8351449476451173,
+      "minutos_luz": 6.945688734525165,
+      "angulo_sol_tierra_grados": 27.494237071665612
+    },
+    {
+      "fecha_utc": "2027-05-01",
+      "distancia_ua": 1.0708606485859933,
+      "minutos_luz": 8.906076441104998,
+      "angulo_sol_tierra_grados": 36.119196686223454
+    },
+    {
+      "fecha_utc": "2027-06-01",
+      "distancia_ua": 1.3316306864230567,
+      "minutos_luz": 11.074834713802167,
+      "angulo_sol_tierra_grados": 38.43298400185623
+    },
+    {
+      "fecha_utc": "2027-07-01",
+      "distancia_ua": 1.5662817397504007,
+      "minutos_luz": 13.026368016177795,
+      "angulo_sol_tierra_grados": 37.43117543479021
+    },
+    {
+      "fecha_utc": "2027-08-01",
+      "distancia_ua": 1.7754672295333518,
+      "minutos_luz": 14.766110684691162,
+      "angulo_sol_tierra_grados": 34.65709844945655
+    },
+    {
+      "fecha_utc": "2027-09-01",
+      "distancia_ua": 1.9456937831542027,
+      "minutos_luz": 16.181841761236935,
+      "angulo_sol_tierra_grados": 30.90030726880494
+    },
+    {
+      "fecha_utc": "2027-10-01",
+      "distancia_ua": 2.073882360734141,
+      "minutos_luz": 17.247953651995964,
+      "angulo_sol_tierra_grados": 26.71828495133799
+    },
+    {
+      "fecha_utc": "2027-11-01",
+      "distancia_ua": 2.17290314602813,
+      "minutos_luz": 18.071484411344517,
+      "angulo_sol_tierra_grados": 22.065976066198015
+    },
+    {
+      "fecha_utc": "2027-12-01",
+      "distancia_ua": 2.2428529622916304,
+      "minutos_luz": 18.653239293743635,
+      "angulo_sol_tierra_grados": 17.39451480411516
+    },
+    {
+      "fecha_utc": "2028-01-01",
+      "distancia_ua": 2.296242101307453,
+      "minutos_luz": 19.097263223306786,
+      "angulo_sol_tierra_grados": 12.508137985197731
+    },
+    {
+      "fecha_utc": "2028-02-01",
+      "distancia_ua": 2.337617241693814,
+      "minutos_luz": 19.441369773051566,
+      "angulo_sol_tierra_grados": 7.644957563957434
+    },
+    {
+      "fecha_utc": "2028-03-01",
+      "distancia_ua": 2.3694108321636214,
+      "minutos_luz": 19.705789002047588,
+      "angulo_sol_tierra_grados": 3.1709182814841523
+    },
+    {
+      "fecha_utc": "2028-04-01",
+      "distancia_ua": 2.3961421632439195,
+      "minutos_luz": 19.92810670350387,
+      "angulo_sol_tierra_grados": 1.7439802627413241
+    },
+    {
+      "fecha_utc": "2028-05-01",
+      "distancia_ua": 2.4108594001210903,
+      "minutos_luz": 20.05050623027984,
+      "angulo_sol_tierra_grados": 6.253444301914732
+    },
+    {
+      "fecha_utc": "2028-06-01",
+      "distancia_ua": 2.4067835066770904,
+      "minutos_luz": 20.0166080581638,
+      "angulo_sol_tierra_grados": 10.982711578716167
+    },
+    {
+      "fecha_utc": "2028-07-01",
+      "distancia_ua": 2.3749244850761895,
+      "minutos_luz": 19.751644655043986,
+      "angulo_sol_tierra_grados": 15.590596898888062
+    },
+    {
+      "fecha_utc": "2028-08-01",
+      "distancia_ua": 2.3032873076266065,
+      "minutos_luz": 19.155856417579624,
+      "angulo_sol_tierra_grados": 20.362518411155335
+    },
+    {
+      "fecha_utc": "2028-09-01",
+      "distancia_ua": 2.1837982475559343,
+      "minutos_luz": 18.16209620772377,
+      "angulo_sol_tierra_grados": 25.06495547366113
+    },
+    {
+      "fecha_utc": "2028-10-01",
+      "distancia_ua": 2.0175653521288437,
+      "minutos_luz": 16.779579373572872,
+      "angulo_sol_tierra_grados": 29.37888120685352
+    },
+    {
+      "fecha_utc": "2028-11-01",
+      "distancia_ua": 1.7934251896274618,
+      "minutos_luz": 14.915462484606158,
+      "angulo_sol_tierra_grados": 33.24637491258729
+    },
+    {
+      "fecha_utc": "2028-12-01",
+      "distancia_ua": 1.5327225622902105,
+      "minutos_luz": 12.747264847940437,
+      "angulo_sol_tierra_grados": 35.79584365394544
+    },
+    {
+      "fecha_utc": "2029-01-01",
+      "distancia_ua": 1.2353351708339904,
+      "minutos_luz": 10.27396933145361,
+      "angulo_sol_tierra_grados": 35.94162918763226
+    },
+    {
+      "fecha_utc": "2029-02-01",
+      "distancia_ua": 0.9425442402487411,
+      "minutos_luz": 7.838901414355622,
+      "angulo_sol_tierra_grados": 31.000215751511792
+    },
+    {
+      "fecha_utc": "2029-03-01",
+      "distancia_ua": 0.7327261501327411,
+      "minutos_luz": 6.093897569301459,
+      "angulo_sol_tierra_grados": 18.477131453225788
+    },
+    {
+      "fecha_utc": "2029-04-01",
+      "distancia_ua": 0.6478650873884916,
+      "minutos_luz": 5.38812963145478,
+      "angulo_sol_tierra_grados": 5.886951214708326
+    },
+    {
+      "fecha_utc": "2029-05-01",
+      "distancia_ua": 0.7451127255727527,
+      "minutos_luz": 6.196913575966679,
+      "angulo_sol_tierra_grados": 26.56296680812747
+    },
+    {
+      "fecha_utc": "2029-06-01",
+      "distancia_ua": 0.9452395010408156,
+      "minutos_luz": 7.8613172148378085,
+      "angulo_sol_tierra_grados": 37.47411976756683
+    },
+    {
+      "fecha_utc": "2029-07-01",
+      "distancia_ua": 1.1591065755555028,
+      "minutos_luz": 9.639995436302351,
+      "angulo_sol_tierra_grados": 41.00768077126083
+    },
+    {
+      "fecha_utc": "2029-08-01",
+      "distancia_ua": 1.3667575430846628,
+      "minutos_luz": 11.366975872389974,
+      "angulo_sol_tierra_grados": 40.95525679097264
+    },
+    {
+      "fecha_utc": "2029-09-01",
+      "distancia_ua": 1.5498636632996128,
+      "minutos_luz": 12.889823038005613,
+      "angulo_sol_tierra_grados": 38.94152529921145
+    },
+    {
+      "fecha_utc": "2029-10-01",
+      "distancia_ua": 1.703275692719439,
+      "minutos_luz": 14.16571198098072,
+      "angulo_sol_tierra_grados": 35.93982293742341
+    },
+    {
+      "fecha_utc": "2029-11-01",
+      "distancia_ua": 1.8418586539592974,
+      "minutos_luz": 15.31827132459522,
+      "angulo_sol_tierra_grados": 32.16688851198443
+    },
+    {
+      "fecha_utc": "2029-12-01",
+      "distancia_ua": 1.9629521764583886,
+      "minutos_luz": 16.32537544157218,
+      "angulo_sol_tierra_grados": 28.078775671031167
+    },
+    {
+      "fecha_utc": "2030-01-01",
+      "distancia_ua": 2.0806233915853936,
+      "minutos_luz": 17.304017096042,
+      "angulo_sol_tierra_grados": 23.53360988866628
+    },
+    {
+      "fecha_utc": "2030-02-01",
+      "distancia_ua": 2.193991007111172,
+      "minutos_luz": 18.246866804033026,
+      "angulo_sol_tierra_grados": 18.748860234902782
+    },
+    {
+      "fecha_utc": "2030-03-01",
+      "distancia_ua": 2.2920741659421724,
+      "minutos_luz": 19.062599561873537,
+      "angulo_sol_tierra_grados": 14.27347183788215
+    },
+    {
+      "fecha_utc": "2030-04-01",
+      "distancia_ua": 2.391423720262964,
+      "minutos_luz": 19.88886460984129,
+      "angulo_sol_tierra_grados": 9.188296209852561
+    },
+    {
+      "fecha_utc": "2030-05-01",
+      "distancia_ua": 2.4709431762705925,
+      "minutos_luz": 20.550207759105543,
+      "angulo_sol_tierra_grados": 4.163520003099725
+    },
+    {
+      "fecha_utc": "2030-06-01",
+      "distancia_ua": 2.526355981355906,
+      "minutos_luz": 21.01106200616141,
+      "angulo_sol_tierra_grados": 1.1446640015840988
+    },
+    {
+      "fecha_utc": "2030-07-01",
+      "distancia_ua": 2.5444964589138834,
+      "minutos_luz": 21.161931757536465,
+      "angulo_sol_tierra_grados": 6.330752751499155
+    },
+    {
+      "fecha_utc": "2030-08-01",
+      "distancia_ua": 2.5172498802065757,
+      "minutos_luz": 20.93532887223455,
+      "angulo_sol_tierra_grados": 11.76559794321788
+    },
+    {
+      "fecha_utc": "2030-09-01",
+      "distancia_ua": 2.4355415247073653,
+      "minutos_luz": 20.255781201009693,
+      "angulo_sol_tierra_grados": 17.219880018552086
+    },
+    {
+      "fecha_utc": "2030-10-01",
+      "distancia_ua": 2.300048192129852,
+      "minutos_luz": 19.12891751544165,
+      "angulo_sol_tierra_grados": 22.422737576421856
+    },
+    {
+      "fecha_utc": "2030-11-01",
+      "distancia_ua": 2.1012942540357997,
+      "minutos_luz": 17.475931416854863,
+      "angulo_sol_tierra_grados": 27.5376847235646
+    },
+    {
+      "fecha_utc": "2030-12-01",
+      "distancia_ua": 1.8572155900503862,
+      "minutos_luz": 15.445991067503877,
+      "angulo_sol_tierra_grados": 31.924619023399085
+    }
+  ],
+  "validacion_python": {
+    "2026-01-01": {
+      "distancia_ua": 2.4106790849358393,
+      "minutos_luz": 20.049006594612532,
+      "angulo_sol_tierra_grados": 1.5853879610622705
+    },
+    "2028-03-01": {
+      "distancia_ua": 2.3694108321636214,
+      "minutos_luz": 19.705789002047588,
+      "angulo_sol_tierra_grados": 3.1709182814841523
+    },
+    "2030-12-01": {
+      "distancia_ua": 1.8572155900503862,
+      "minutos_luz": 15.445991067503877,
+      "angulo_sol_tierra_grados": 31.924619023399085
+    }
+  },
+  "conjunciones": [
+    {
+      "fecha": "2026-01-09",
+      "angulo_minimo_grados": 0.6516705679317525,
+      "dias_bajo_3_grados": 34.27373504638672
+    },
+    {
+      "fecha": "2028-03-21",
+      "angulo_minimo_grados": 0.5797348490492585,
+      "dias_bajo_3_grados": 38.37420654296875
+    },
+    {
+      "fecha": "2030-05-25",
+      "angulo_minimo_grados": 0.18635710702656574,
+      "dias_bajo_3_grados": 34.93696594238281
+    }
+  ]
+}
