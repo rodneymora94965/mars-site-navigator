@@ -30,3 +30,9 @@ Los escenarios Opportunity y tormenta de 2007 son valores de referencia, no una 
 `mars_site.pases.pases` calcula pases completos sobre una ubicación del sitio con el SPK de la nave cargado en SPICE. Omite los pases que ya estaban en curso al inicio del intervalo o siguen en curso al final. `resumen_pases` agrupa el resultado por fecha UTC y suma la duración diaria.
 
 Con los kernels locales del proyecto cargados, `spiceypy.bodn2c` confirma los códigos NAIF usados por el módulo: `MRO` = −74, `MARS ODYSSEY` = −53, `TRACE GAS ORBITER` = −143 y `MARS EXPRESS` = −41. No se descargaron ni cargaron SPK de naves para esta confirmación; la validación de cobertura y pases reales queda pendiente de contar con esos kernels.
+
+## Horizonte topográfico
+
+`mars_site.horizonte.ModeloElevacion` recibe una grilla equirectangular de alturas en metros sobre una esfera de radio 3 389 500 m. `lat_norte` y `lon_oeste` señalan el centro del píxel superior izquierdo; filas avanzan al sur y columnas al oeste. El perfil calcula la elevación exacta en el plano radial por gran círculos muestreados a la resolución angular de la grilla. Este radio medio es una aproximación y podrá cambiar al incorporar el modelo real de MOLA.
+
+El relieve puede ocultar el Sol o la Tierra en los cálculos de sitio y de luz. La luz difusa conserva el supuesto de T-14: no se aplica un factor de vista del cielo, por lo que el sombreado del horizonte afecta la componente directa, no reduce la difusa.

@@ -8,6 +8,7 @@ import math
 import spiceypy
 
 from mars_site.kernels import cargar
+from mars_site.horizonte import tapado
 
 
 _UA_KM = 149_597_870.7
@@ -21,7 +22,9 @@ def ls(fecha_utc: str) -> float:
     return math.degrees(spiceypy.lspcn("MARS", et, "NONE")) % 360.0
 
 
-def sol_local(lat: float, lon_este: float, fecha_utc: str) -> dict[str, float]:
+def sol_local(
+    lat: float, lon_este: float, fecha_utc: str, horizonte=None
+) -> dict[str, float]:
     """Calcula geometría solar e irradiancia en un sitio planetográfico.
 
     No modela atmósfera, refracción ni relieve.
@@ -56,12 +59,19 @@ def sol_local(lat: float, lon_este: float, fecha_utc: str) -> dict[str, float]:
 
     distancia_ua = distancia_km / _UA_KM
     irradiancia = _FLUJO_1_UA_WM2 / (distancia_ua**2)
+    azimut = math.degrees(math.atan2(componente_este, componente_norte)) % 360.0
+    visible = (
+        elevacion > 0.0
+        if horizonte is None
+        else not tapado(horizonte, azimut, math.degrees(elevacion))
+    )
     return {
         "elevacion_grados": math.degrees(elevacion),
-        "azimut_grados": math.degrees(math.atan2(componente_este, componente_norte))
-        % 360.0,
+        "azimut_grados": azimut,
         "distancia_ua": distancia_ua,
         "irradiancia_wm2": irradiancia,
-        "irradiancia_horizontal_wm2": irradiancia * max(0.0, seno_elevacion),
+        "irradiancia_horizontal_wm2": (
+            irradiancia * max(0.0, seno_elevacion) if visible else 0.0
+        ),
     }
 

@@ -7,6 +7,7 @@ from typing import Any
 import spiceypy
 
 from mars_site.kernels import cargar
+from mars_site.horizonte import tapado
 from mars_site.resumen import SEGUNDOS_POR_SOL
 
 
@@ -67,11 +68,18 @@ def _geometria_local_et(lat: float, lon_este: float, et: float) -> dict[str, flo
     }
 
 
-def tierra_local(lat: float, lon_este: float, fecha_utc: str) -> dict[str, float]:
+def tierra_local(
+    lat: float, lon_este: float, fecha_utc: str, horizonte=None
+) -> dict[str, float]:
     """Elevación y azimut geocéntricos de la Tierra desde un sitio marciano."""
     cargar()
     et = spiceypy.str2et(fecha_utc)
-    return _geometria_local_et(lat, lon_este, et)
+    geometria = _geometria_local_et(lat, lon_este, et)
+    if horizonte is not None:
+        geometria["visible"] = not tapado(
+            horizonte, geometria["azimut_grados"], geometria["elevacion_grados"]
+        )
+    return geometria
 
 
 def enlace(fecha_utc: str) -> dict[str, float]:
@@ -175,6 +183,7 @@ def horas_tierra_por_sol(
     desde: str,
     soles: int,
     muestras_por_sol: int = 144,
+    horizonte=None,
 ) -> list[float]:
     """Horas por sol marciano durante las que la Tierra supera el horizonte."""
     if not isinstance(soles, int) or soles <= 0:
@@ -184,12 +193,18 @@ def horas_tierra_por_sol(
     cargar()
     et_inicio = spiceypy.str2et(desde)
     intervalo = SEGUNDOS_POR_SOL / muestras_por_sol
+
+    def visible_et(et: float) -> bool:
+        geometria = _geometria_local_et(lat, lon_este, et)
+        if horizonte is None:
+            return geometria["elevacion_grados"] > 0.0
+        return not tapado(
+            horizonte, geometria["azimut_grados"], geometria["elevacion_grados"]
+        )
+
     return [
         sum(
-            _geometria_local_et(lat, lon_este, et_inicio + sol * SEGUNDOS_POR_SOL + i * intervalo)[
-                "elevacion_grados"
-            ]
-            > 0.0
+            visible_et(et_inicio + sol * SEGUNDOS_POR_SOL + i * intervalo)
             for i in range(muestras_por_sol)
         )
         * intervalo

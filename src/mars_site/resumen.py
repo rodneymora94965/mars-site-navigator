@@ -8,6 +8,7 @@ from typing import Any
 import spiceypy
 
 from mars_site.kernels import cargar
+from mars_site.horizonte import tapado
 from mars_site.sol import ls, sol_local
 
 
@@ -24,6 +25,7 @@ def resumen_por_sol(
     sol_hasta: int,
     muestras_por_sol: int = MUESTRAS_POR_DEFECTO,
     paso_soles: int = 1,
+    horizonte=None,
 ) -> dict[str, Any]:
     """Calcula estadísticas solares para el rango semiabierto de soles indicado.
 
@@ -53,9 +55,20 @@ def resumen_por_sol(
             et = et_sol + muestra * paso_segundos
             fecha = spiceypy.et2utc(et, "ISOC", 3)
             geometria = sol_local(latitud_deg, longitud_este_deg, fecha)
-            if geometria["elevacion_grados"] > 0.0:
+            visible = (
+                geometria["elevacion_grados"] > 0.0
+                if horizonte is None
+                else not tapado(
+                    horizonte,
+                    geometria["azimut_grados"],
+                    geometria["elevacion_grados"],
+                )
+            )
+            if visible:
                 muestras_con_sol += 1
-            luces_horizontales.append(geometria["irradiancia_horizontal_wm2"])
+            luces_horizontales.append(
+                geometria["irradiancia_horizontal_wm2"] if visible else 0.0
+            )
 
         horas_sol = muestras_con_sol * duracion_muestra_horas
         datos.append(
@@ -86,7 +99,9 @@ def resumen_por_sol(
             "duracion_sol_s": SEGUNDOS_POR_SOL,
         },
         "muestras_por_sol": muestras_por_sol,
-        "supuestos": SUPUESTOS,
+        "supuestos": SUPUESTOS if horizonte is None else (
+            "sin atmósfera, con relieve y horizonte topográfico"
+        ),
         "soles": datos,
         "resumen": {
             "cantidad_soles": len(datos),

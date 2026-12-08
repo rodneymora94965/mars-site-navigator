@@ -16,6 +16,7 @@ import spiceypy
 import spiceypy
 
 from mars_site.resumen import SEGUNDOS_POR_SOL
+from mars_site.horizonte import tapado
 from mars_site.sol import sol_local
 
 
@@ -126,6 +127,7 @@ def luz_superficie(
     fecha_utc: str,
     tau: float,
     albedo: float = 0.1,
+    horizonte=None,
 ) -> dict[str, float]:
     """Calcula luz global, directa y difusa horizontal en W/m²."""
     tau = _validar_tau(tau)
@@ -135,16 +137,30 @@ def luz_superficie(
     cielo = _componentes(
         geometria["irradiancia_wm2"], cenital, tau, albedo=albedo
     )
-    return {**cielo, "cenital_grados": cenital}
+    visible = (
+        elevacion > 0.0
+        if horizonte is None
+        else not tapado(horizonte, geometria["azimut_grados"], elevacion)
+    )
+    if not visible:
+        cielo["global_wm2"] = cielo["difusa_wm2"]
+        cielo["directa_wm2"] = 0.0
+    lectura = {**cielo, "cenital_grados": cenital}
+    if horizonte is not None:
+        lectura["visible"] = visible
+    return lectura
 
 
 def directa_horizontal(
-    lat: float, lon_este: float, fecha_utc: str, tau: float
+    lat: float, lon_este: float, fecha_utc: str, tau: float, horizonte=None
 ) -> float:
     """Componente directa horizontal; admite tau superiores al rango tabulado."""
     geometria = sol_local(lat, lon_este, fecha_utc)
     cenital = 90.0 - geometria["elevacion_grados"]
-    if cenital >= 90.0:
+    if cenital >= 90.0 or (
+        horizonte is not None
+        and tapado(horizonte, geometria["azimut_grados"], geometria["elevacion_grados"])
+    ):
         return 0.0
     coseno = math.cos(math.radians(cenital))
     return geometria["irradiancia_wm2"] * coseno * math.exp(-float(tau) / coseno)
@@ -156,6 +172,7 @@ def insolacion_diaria(
     fecha_utc_inicio: str,
     tau: float,
     muestras: int = 720,
+    horizonte=None,
 ) -> dict[str, Any]:
     """Integra energía por sol en Wh/m² y duración de luz solar."""
     tau = _validar_tau(tau)
@@ -168,8 +185,8 @@ def insolacion_diaria(
     for indice in range(muestras):
         et = et_inicio + (indice + 0.5) * SEGUNDOS_POR_SOL / muestras
         fecha = spiceypy.et2utc(et, "ISOC", 3)
-        lectura = luz_superficie(lat, lon_este, fecha, tau)
-        if lectura["cenital_grados"] < 90.0:
+        lectura = luz_superficie(lat, lon_este, fecha, tau, horizonte=horizonte)
+        if lectura.get("visible", lectura["cenital_grados"] < 90.0):
             muestras_con_sol += 1
         for componente in energia:
             energia[componente] += lectura[f"{componente}_wm2"] * intervalo_horas
