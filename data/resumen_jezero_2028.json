@@ -1,0 +1,2034 @@
+{
+  "sitio": {
+    "latitud_deg": 18.4447,
+    "longitud_este_deg": 77.4508
+  },
+  "periodo": {
+    "inicio_utc": "2028 MAR 12 00:00:00 UTC",
+    "sol_desde": 0,
+    "sol_hasta_exclusivo": 669,
+    "paso_soles": 3,
+    "duracion_sol_s": 88775.244
+  },
+  "muestras_por_sol": 144,
+  "supuestos": "sin atmósfera, sin relieve, horizonte geométrico",
+  "soles": [
+    {
+      "sol": 0,
+      "inicio_utc": "2028-03-12T00:00:00.000",
+      "ls_grados": 269.89529630040886,
+      "horas_sol": 10.959906666666669,
+      "irradiancia_horizontal_media_wm2": 147.94952754483907,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 3,
+      "inicio_utc": "2028-03-15T01:58:45.732",
+      "ls_grados": 271.8331710405321,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 147.72843221508955,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 6,
+      "inicio_utc": "2028-03-18T03:57:31.464",
+      "ls_grados": 273.7670848237424,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 147.5842581860057,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 9,
+      "inicio_utc": "2028-03-21T05:56:17.196",
+      "ls_grados": 275.6966981225991,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 147.49309776387426,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 12,
+      "inicio_utc": "2028-03-24T07:55:02.928",
+      "ls_grados": 277.621680508402,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 147.45413355396093,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 15,
+      "inicio_utc": "2028-03-27T09:53:48.660",
+      "ls_grados": 279.54171123367786,
+      "horas_sol": 10.959906666666669,
+      "irradiancia_horizontal_media_wm2": 147.47001725866983,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 18,
+      "inicio_utc": "2028-03-30T11:52:34.392",
+      "ls_grados": 281.4564797699232,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 147.59462213829934,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 21,
+      "inicio_utc": "2028-04-02T13:51:20.124",
+      "ls_grados": 283.36568629950693,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 147.77266126089756,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 24,
+      "inicio_utc": "2028-04-05T15:50:05.856",
+      "ls_grados": 285.2690421609644,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 147.99529643902258,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 27,
+      "inicio_utc": "2028-04-08T17:48:51.588",
+      "ls_grados": 287.16627024670976,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 148.26054133108394,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 30,
+      "inicio_utc": "2028-04-11T19:47:37.320",
+      "ls_grados": 289.0571053504254,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 148.5762047285201,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 33,
+      "inicio_utc": "2028-04-14T21:46:23.052",
+      "ls_grados": 290.94129445770767,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 148.9581566886264,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 36,
+      "inicio_utc": "2028-04-17T23:45:08.784",
+      "ls_grados": 292.8185969711279,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 149.37523180104415,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 39,
+      "inicio_utc": "2028-04-21T01:43:54.516",
+      "ls_grados": 294.6887848716621,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 149.8372921259937,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 42,
+      "inicio_utc": "2028-04-24T03:42:40.248",
+      "ls_grados": 296.5516428432113,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 150.3318863937273,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 45,
+      "inicio_utc": "2028-04-27T05:41:25.980",
+      "ls_grados": 298.4069683960915,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 150.86678011779964,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 48,
+      "inicio_utc": "2028-04-30T07:40:11.712",
+      "ls_grados": 300.25457198534843,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 151.44350020279998,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 51,
+      "inicio_utc": "2028-05-03T09:38:57.444",
+      "ls_grados": 302.09427707937084,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 152.0390269187995,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 54,
+      "inicio_utc": "2028-05-06T11:37:43.176",
+      "ls_grados": 303.92592015146215,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 152.6505616501944,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 57,
+      "inicio_utc": "2028-05-09T13:36:28.908",
+      "ls_grados": 305.74935060644987,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 153.27532388776754,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 60,
+      "inicio_utc": "2028-05-12T15:35:14.640",
+      "ls_grados": 307.5644306658859,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 153.91056530915097,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 63,
+      "inicio_utc": "2028-05-15T17:34:00.372",
+      "ls_grados": 309.37103522520175,
+      "horas_sol": 11.473652291666669,
+      "irradiancia_horizontal_media_wm2": 154.58146630863283,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 66,
+      "inicio_utc": "2028-05-18T19:32:46.104",
+      "ls_grados": 311.16905168627244,
+      "horas_sol": 11.473652291666669,
+      "irradiancia_horizontal_media_wm2": 155.25747534574552,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 69,
+      "inicio_utc": "2028-05-21T21:31:31.836",
+      "ls_grados": 312.95837976575854,
+      "horas_sol": 11.473652291666669,
+      "irradiancia_horizontal_media_wm2": 155.9348114179845,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 72,
+      "inicio_utc": "2028-05-24T23:30:17.568",
+      "ls_grados": 314.73893127935054,
+      "horas_sol": 11.473652291666669,
+      "irradiancia_horizontal_media_wm2": 156.61096094356583,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 75,
+      "inicio_utc": "2028-05-28T01:29:03.301",
+      "ls_grados": 316.5106299096978,
+      "horas_sol": 11.473652291666669,
+      "irradiancia_horizontal_media_wm2": 157.28350309452844,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 78,
+      "inicio_utc": "2028-05-31T03:27:49.033",
+      "ls_grados": 318.27341091993367,
+      "horas_sol": 11.473652291666669,
+      "irradiancia_horizontal_media_wm2": 157.95011818090973,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 81,
+      "inicio_utc": "2028-06-03T05:26:34.765",
+      "ls_grados": 320.0272209145846,
+      "horas_sol": 11.644900833333335,
+      "irradiancia_horizontal_media_wm2": 158.61006369826103,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 84,
+      "inicio_utc": "2028-06-06T07:25:20.497",
+      "ls_grados": 321.7720175171157,
+      "horas_sol": 11.644900833333335,
+      "irradiancia_horizontal_media_wm2": 159.27908563312414,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 87,
+      "inicio_utc": "2028-06-09T09:24:06.229",
+      "ls_grados": 323.5077690662714,
+      "horas_sol": 11.644900833333335,
+      "irradiancia_horizontal_media_wm2": 159.9346490807192,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 90,
+      "inicio_utc": "2028-06-12T11:22:51.961",
+      "ls_grados": 325.2344542934739,
+      "horas_sol": 11.644900833333335,
+      "irradiancia_horizontal_media_wm2": 160.57490542216286,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 93,
+      "inicio_utc": "2028-06-15T13:21:37.693",
+      "ls_grados": 326.95206199014865,
+      "horas_sol": 11.644900833333335,
+      "irradiancia_horizontal_media_wm2": 161.19813470171914,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 96,
+      "inicio_utc": "2028-06-18T15:20:23.425",
+      "ls_grados": 328.66059066704906,
+      "horas_sol": 11.816149375000002,
+      "irradiancia_horizontal_media_wm2": 161.807915120974,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 99,
+      "inicio_utc": "2028-06-21T17:19:09.157",
+      "ls_grados": 330.36004820758455,
+      "horas_sol": 11.816149375000002,
+      "irradiancia_horizontal_media_wm2": 162.40828908099002,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 102,
+      "inicio_utc": "2028-06-24T19:17:54.889",
+      "ls_grados": 332.0504515169906,
+      "horas_sol": 11.816149375000002,
+      "irradiancia_horizontal_media_wm2": 162.98834622248742,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 105,
+      "inicio_utc": "2028-06-27T21:16:40.621",
+      "ls_grados": 333.731826169053,
+      "horas_sol": 11.816149375000002,
+      "irradiancia_horizontal_media_wm2": 163.54682433399068,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 108,
+      "inicio_utc": "2028-06-30T23:15:26.353",
+      "ls_grados": 335.4042060518227,
+      "horas_sol": 11.816149375000002,
+      "irradiancia_horizontal_media_wm2": 164.08259076327084,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 111,
+      "inicio_utc": "2028-07-04T01:14:12.086",
+      "ls_grados": 337.0676330195208,
+      "horas_sol": 11.816149375000002,
+      "irradiancia_horizontal_media_wm2": 164.5946406346422,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 114,
+      "inicio_utc": "2028-07-07T03:12:57.818",
+      "ls_grados": 338.722156513396,
+      "horas_sol": 11.816149375000002,
+      "irradiancia_horizontal_media_wm2": 165.08209526457938,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 117,
+      "inicio_utc": "2028-07-10T05:11:43.550",
+      "ls_grados": 340.36783324429183,
+      "horas_sol": 11.98739791666667,
+      "irradiancia_horizontal_media_wm2": 165.54768580303494,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 120,
+      "inicio_utc": "2028-07-13T07:10:29.282",
+      "ls_grados": 342.0047268109611,
+      "horas_sol": 11.98739791666667,
+      "irradiancia_horizontal_media_wm2": 165.991694304713,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 123,
+      "inicio_utc": "2028-07-16T09:09:15.014",
+      "ls_grados": 343.6329073504305,
+      "horas_sol": 12.158646458333335,
+      "irradiancia_horizontal_media_wm2": 166.4212754127509,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 126,
+      "inicio_utc": "2028-07-19T11:08:00.746",
+      "ls_grados": 345.25245119392855,
+      "horas_sol": 12.158646458333335,
+      "irradiancia_horizontal_media_wm2": 166.83409893978012,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 129,
+      "inicio_utc": "2028-07-22T13:06:46.478",
+      "ls_grados": 346.86344054947597,
+      "horas_sol": 12.158646458333335,
+      "irradiancia_horizontal_media_wm2": 167.21941539581547,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 132,
+      "inicio_utc": "2028-07-25T15:05:32.210",
+      "ls_grados": 348.46596321165225,
+      "horas_sol": 12.158646458333335,
+      "irradiancia_horizontal_media_wm2": 167.57701305135265,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 135,
+      "inicio_utc": "2028-07-28T17:04:17.942",
+      "ls_grados": 350.0601122780888,
+      "horas_sol": 12.158646458333335,
+      "irradiancia_horizontal_media_wm2": 167.9067821953701,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 138,
+      "inicio_utc": "2028-07-31T19:03:03.674",
+      "ls_grados": 351.6459858554669,
+      "horas_sol": 12.158646458333335,
+      "irradiancia_horizontal_media_wm2": 168.20871115441696,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 141,
+      "inicio_utc": "2028-08-03T21:01:49.406",
+      "ls_grados": 353.2236867579629,
+      "horas_sol": 12.158646458333335,
+      "irradiancia_horizontal_media_wm2": 168.4828816471332,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 144,
+      "inicio_utc": "2028-08-06T23:00:35.138",
+      "ls_grados": 354.7933222106265,
+      "horas_sol": 12.329895000000002,
+      "irradiancia_horizontal_media_wm2": 168.7564207795814,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 147,
+      "inicio_utc": "2028-08-10T00:59:20.870",
+      "ls_grados": 356.3550035655494,
+      "horas_sol": 12.329895000000002,
+      "irradiancia_horizontal_media_wm2": 169.00313825217575,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 150,
+      "inicio_utc": "2028-08-13T02:58:06.603",
+      "ls_grados": 357.9088460381858,
+      "horas_sol": 12.329895000000002,
+      "irradiancia_horizontal_media_wm2": 169.2230432339959,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 153,
+      "inicio_utc": "2028-08-16T04:56:52.335",
+      "ls_grados": 359.4549684277913,
+      "horas_sol": 12.329895000000002,
+      "irradiancia_horizontal_media_wm2": 169.41649138243014,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 156,
+      "inicio_utc": "2028-08-19T06:55:38.067",
+      "ls_grados": 0.9934929080393294,
+      "horas_sol": 12.329895000000002,
+      "irradiancia_horizontal_media_wm2": 169.58391562051656,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 159,
+      "inicio_utc": "2028-08-22T08:54:23.799",
+      "ls_grados": 2.524544770264212,
+      "horas_sol": 12.50114354166667,
+      "irradiancia_horizontal_media_wm2": 169.73161184166236,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 162,
+      "inicio_utc": "2028-08-25T10:53:09.531",
+      "ls_grados": 4.048252206380982,
+      "horas_sol": 12.50114354166667,
+      "irradiancia_horizontal_media_wm2": 169.87731486341315,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 165,
+      "inicio_utc": "2028-08-28T12:51:55.263",
+      "ls_grados": 5.564746096189922,
+      "horas_sol": 12.50114354166667,
+      "irradiancia_horizontal_media_wm2": 169.998648316672,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 168,
+      "inicio_utc": "2028-08-31T14:50:40.995",
+      "ls_grados": 7.074159804716205,
+      "horas_sol": 12.50114354166667,
+      "irradiancia_horizontal_media_wm2": 170.09624448672014,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 171,
+      "inicio_utc": "2028-09-03T16:49:26.727",
+      "ls_grados": 8.576628989444657,
+      "horas_sol": 12.50114354166667,
+      "irradiancia_horizontal_media_wm2": 170.1707863175991,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 174,
+      "inicio_utc": "2028-09-06T18:48:12.459",
+      "ls_grados": 10.07229141730521,
+      "horas_sol": 12.50114354166667,
+      "irradiancia_horizontal_media_wm2": 170.22300318061843,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 177,
+      "inicio_utc": "2028-09-09T20:46:58.191",
+      "ls_grados": 11.561286791228415,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 170.27600064171946,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 180,
+      "inicio_utc": "2028-09-12T22:45:43.923",
+      "ls_grados": 13.043756586053833,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 170.3148555712664,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 183,
+      "inicio_utc": "2028-09-16T00:44:29.655",
+      "ls_grados": 14.519843893516581,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 170.33359291769426,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 186,
+      "inicio_utc": "2028-09-19T02:43:15.387",
+      "ls_grados": 15.98969327596822,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 170.33306054838602,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 189,
+      "inicio_utc": "2028-09-22T04:42:01.119",
+      "ls_grados": 17.453450628317043,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 170.31413557564474,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 192,
+      "inicio_utc": "2028-09-25T06:40:46.851",
+      "ls_grados": 18.911263047535098,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 170.29137122270959,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 195,
+      "inicio_utc": "2028-09-28T08:39:32.583",
+      "ls_grados": 20.3632787087817,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 170.2667664900961,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 198,
+      "inicio_utc": "2028-10-01T10:38:18.315",
+      "ls_grados": 21.809646747279235,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 170.2266582529471,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 201,
+      "inicio_utc": "2028-10-04T12:37:04.047",
+      "ls_grados": 23.250517145758973,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 170.1757764133951,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 204,
+      "inicio_utc": "2028-10-07T14:35:49.779",
+      "ls_grados": 24.686040630001003,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 170.11090146230927,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 207,
+      "inicio_utc": "2028-10-10T16:34:35.511",
+      "ls_grados": 26.11636857898024,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 170.0380978822003,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 210,
+      "inicio_utc": "2028-10-13T18:33:21.243",
+      "ls_grados": 27.541652956390756,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 169.97532046428486,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 213,
+      "inicio_utc": "2028-10-16T20:32:06.975",
+      "ls_grados": 28.962046257998026,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 169.90099532708726,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 216,
+      "inicio_utc": "2028-10-19T22:30:52.707",
+      "ls_grados": 30.377701452875236,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 169.8160842695864,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 219,
+      "inicio_utc": "2028-10-23T00:29:38.439",
+      "ls_grados": 31.788771903936244,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 169.7215540364299,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 222,
+      "inicio_utc": "2028-10-26T02:28:24.171",
+      "ls_grados": 33.19541128136576,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 169.61837414317725,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 225,
+      "inicio_utc": "2028-10-29T04:27:09.903",
+      "ls_grados": 34.59777349025619,
+      "horas_sol": 13.01488916666667,
+      "irradiancia_horizontal_media_wm2": 169.52704855188674,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 228,
+      "inicio_utc": "2028-11-01T06:25:55.635",
+      "ls_grados": 35.99601261734261,
+      "horas_sol": 13.01488916666667,
+      "irradiancia_horizontal_media_wm2": 169.43458317377878,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 231,
+      "inicio_utc": "2028-11-04T08:24:41.367",
+      "ls_grados": 37.39028288970653,
+      "horas_sol": 13.01488916666667,
+      "irradiancia_horizontal_media_wm2": 169.33586061977732,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 234,
+      "inicio_utc": "2028-11-07T10:23:27.099",
+      "ls_grados": 38.78073863889665,
+      "horas_sol": 13.01488916666667,
+      "irradiancia_horizontal_media_wm2": 169.23183747199374,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 237,
+      "inicio_utc": "2028-11-10T12:22:12.831",
+      "ls_grados": 40.16753426789996,
+      "horas_sol": 13.01488916666667,
+      "irradiancia_horizontal_media_wm2": 169.12346085015233,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 240,
+      "inicio_utc": "2028-11-13T14:20:58.563",
+      "ls_grados": 41.55082422067357,
+      "horas_sol": 13.186137708333336,
+      "irradiancia_horizontal_media_wm2": 169.01313454960658,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 243,
+      "inicio_utc": "2028-11-16T16:19:44.295",
+      "ls_grados": 42.93076295453535,
+      "horas_sol": 13.186137708333336,
+      "irradiancia_horizontal_media_wm2": 168.9219618633617,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 246,
+      "inicio_utc": "2028-11-19T18:18:30.027",
+      "ls_grados": 44.30750491562571,
+      "horas_sol": 13.186137708333336,
+      "irradiancia_horizontal_media_wm2": 168.82868008259135,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 249,
+      "inicio_utc": "2028-11-22T20:17:15.759",
+      "ls_grados": 45.68120451753507,
+      "horas_sol": 13.186137708333336,
+      "irradiancia_horizontal_media_wm2": 168.73419974227727,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 252,
+      "inicio_utc": "2028-11-25T22:16:01.491",
+      "ls_grados": 47.052016122992086,
+      "horas_sol": 13.186137708333336,
+      "irradiancia_horizontal_media_wm2": 168.63941505896958,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 255,
+      "inicio_utc": "2028-11-29T00:14:47.222",
+      "ls_grados": 48.42009402340299,
+      "horas_sol": 13.186137708333336,
+      "irradiancia_horizontal_media_wm2": 168.54520795091454,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 258,
+      "inicio_utc": "2028-12-02T02:13:32.954",
+      "ls_grados": 49.78559244682498,
+      "horas_sol": 13.186137708333336,
+      "irradiancia_horizontal_media_wm2": 168.45244516766522,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 261,
+      "inicio_utc": "2028-12-05T04:12:18.686",
+      "ls_grados": 51.14866551720016,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.37947865717143,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 264,
+      "inicio_utc": "2028-12-08T06:11:04.418",
+      "ls_grados": 52.509467267334976,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.3118503561563,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 267,
+      "inicio_utc": "2028-12-11T08:09:50.150",
+      "ls_grados": 53.868151628299465,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.2475973364139,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 270,
+      "inicio_utc": "2028-12-14T10:08:35.882",
+      "ls_grados": 55.22487242576015,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.1875219440659,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 273,
+      "inicio_utc": "2028-12-17T12:07:21.614",
+      "ls_grados": 56.579783377645356,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.1324028716978,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 276,
+      "inicio_utc": "2028-12-20T14:06:07.346",
+      "ls_grados": 57.933038092530055,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.08299419261579,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 279,
+      "inicio_utc": "2028-12-23T16:04:53.078",
+      "ls_grados": 59.28479006798367,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.0400359804979,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 282,
+      "inicio_utc": "2028-12-26T18:03:38.810",
+      "ls_grados": 60.6351926881747,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 168.01735376433888,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 285,
+      "inicio_utc": "2028-12-29T20:02:24.542",
+      "ls_grados": 61.98439922118426,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.00566747915846,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 288,
+      "inicio_utc": "2029-01-01T22:01:10.274",
+      "ls_grados": 63.33256281970074,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.00595990169916,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 291,
+      "inicio_utc": "2029-01-04T23:59:56.005",
+      "ls_grados": 64.67983652932881,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.0148241977206,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 294,
+      "inicio_utc": "2029-01-08T01:58:41.737",
+      "ls_grados": 66.02637334598208,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.0328897577815,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 297,
+      "inicio_utc": "2029-01-11T03:57:27.469",
+      "ls_grados": 67.37232624174452,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.0607599697896,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 300,
+      "inicio_utc": "2029-01-14T05:56:13.201",
+      "ls_grados": 68.7178482245461,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.09901112056443,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 303,
+      "inicio_utc": "2029-01-17T07:54:58.933",
+      "ls_grados": 70.0630923197831,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.14819168869388,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 306,
+      "inicio_utc": "2029-01-20T09:53:44.665",
+      "ls_grados": 71.4082115210752,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 168.20882109572347,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 309,
+      "inicio_utc": "2029-01-23T11:52:30.397",
+      "ls_grados": 72.75335875635142,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 168.292491534959,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 312,
+      "inicio_utc": "2029-01-26T13:51:16.129",
+      "ls_grados": 74.09868689156421,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 168.38894610786724,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 315,
+      "inicio_utc": "2029-01-29T15:50:01.861",
+      "ls_grados": 75.44434875712449,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 168.49771380488494,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 318,
+      "inicio_utc": "2029-02-01T17:48:47.593",
+      "ls_grados": 76.79049717714476,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 168.61919934936,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 321,
+      "inicio_utc": "2029-02-04T19:47:33.325",
+      "ls_grados": 78.1372849926879,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 168.7537747435306,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 324,
+      "inicio_utc": "2029-02-07T21:46:19.057",
+      "ls_grados": 79.4848650785266,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 168.9017782874487,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 327,
+      "inicio_utc": "2029-02-10T23:45:04.789",
+      "ls_grados": 80.83339035557515,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 169.06351389268048,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 330,
+      "inicio_utc": "2029-02-14T01:43:50.520",
+      "ls_grados": 82.18301379573522,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 169.23924977312024,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 333,
+      "inicio_utc": "2029-02-17T03:42:36.252",
+      "ls_grados": 83.53388845066017,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 169.4292181796268,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 336,
+      "inicio_utc": "2029-02-20T05:41:21.984",
+      "ls_grados": 84.88616742880147,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 169.63361412036963,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 339,
+      "inicio_utc": "2029-02-23T07:40:07.716",
+      "ls_grados": 86.24000392215332,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 169.85259460417797,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 342,
+      "inicio_utc": "2029-02-26T09:38:53.448",
+      "ls_grados": 87.59555120658817,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 170.0862776734638,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 345,
+      "inicio_utc": "2029-03-01T11:37:39.180",
+      "ls_grados": 88.95296264596695,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 170.3347416440958,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 348,
+      "inicio_utc": "2029-03-04T13:36:24.912",
+      "ls_grados": 90.31239169465495,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 170.5980241473043,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 351,
+      "inicio_utc": "2029-03-07T15:35:10.644",
+      "ls_grados": 91.6739918981223,
+      "horas_sol": 13.699883333333336,
+      "irradiancia_horizontal_media_wm2": 170.87698266459617,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 354,
+      "inicio_utc": "2029-03-10T17:33:56.376",
+      "ls_grados": 93.03791689114956,
+      "horas_sol": 13.699883333333336,
+      "irradiancia_horizontal_media_wm2": 171.17479569136174,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 357,
+      "inicio_utc": "2029-03-13T19:32:42.108",
+      "ls_grados": 94.40432039320024,
+      "horas_sol": 13.699883333333336,
+      "irradiancia_horizontal_media_wm2": 171.4868918481974,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 360,
+      "inicio_utc": "2029-03-16T21:31:27.840",
+      "ls_grados": 95.7733562003096,
+      "horas_sol": 13.699883333333336,
+      "irradiancia_horizontal_media_wm2": 171.81314823821606,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 363,
+      "inicio_utc": "2029-03-19T23:30:13.572",
+      "ls_grados": 97.14517817283951,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 172.15380340269246,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 366,
+      "inicio_utc": "2029-03-23T01:28:59.304",
+      "ls_grados": 98.51994021851877,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 172.51507326808382,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 369,
+      "inicio_utc": "2029-03-26T03:27:45.036",
+      "ls_grados": 99.89779627099966,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 172.89018015596662,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 372,
+      "inicio_utc": "2029-03-29T05:26:30.768",
+      "ls_grados": 101.27890026639628,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 173.27883277399272,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 375,
+      "inicio_utc": "2029-04-01T07:25:16.500",
+      "ls_grados": 102.66340612481108,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 173.68069123689327,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 378,
+      "inicio_utc": "2029-04-04T09:24:02.232",
+      "ls_grados": 104.05146774764549,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 174.0953662543063,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 381,
+      "inicio_utc": "2029-04-07T11:22:47.964",
+      "ls_grados": 105.44323903383412,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 174.52241834023732,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 384,
+      "inicio_utc": "2029-04-10T13:21:33.696",
+      "ls_grados": 106.83887389010208,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 174.9613570240956,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 387,
+      "inicio_utc": "2029-04-13T15:20:19.428",
+      "ls_grados": 108.23852619099918,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 175.41164005335563,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 390,
+      "inicio_utc": "2029-04-16T17:19:05.160",
+      "ls_grados": 109.642349681411,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 175.8726726249186,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 393,
+      "inicio_utc": "2029-04-19T19:17:50.892",
+      "ls_grados": 111.05049787111729,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 176.34380668101483,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 396,
+      "inicio_utc": "2029-04-22T21:16:36.624",
+      "ls_grados": 112.46312396509555,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 176.82434030194395,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 399,
+      "inicio_utc": "2029-04-25T23:15:22.356",
+      "ls_grados": 113.88038082534017,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 177.31351568437722,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 402,
+      "inicio_utc": "2029-04-29T01:14:08.088",
+      "ls_grados": 115.30242093889436,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 177.81052619559316,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 405,
+      "inicio_utc": "2029-05-02T03:12:53.820",
+      "ls_grados": 116.72939637591713,
+      "horas_sol": 13.528634791666668,
+      "irradiancia_horizontal_media_wm2": 178.31450103580445,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 408,
+      "inicio_utc": "2029-05-05T05:11:39.552",
+      "ls_grados": 118.1614587341902,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 178.83691822527646,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 411,
+      "inicio_utc": "2029-05-08T07:10:25.284",
+      "ls_grados": 119.59875907164273,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 179.3649520836717,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 414,
+      "inicio_utc": "2029-05-11T09:09:11.016",
+      "ls_grados": 121.04144782912967,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 179.89753772637295,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 417,
+      "inicio_utc": "2029-05-14T11:07:56.748",
+      "ls_grados": 122.48967474485646,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 180.4335969726626,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 420,
+      "inicio_utc": "2029-05-17T13:06:42.480",
+      "ls_grados": 123.94358876124465,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 180.97199495238343,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 423,
+      "inicio_utc": "2029-05-20T15:05:28.212",
+      "ls_grados": 125.4033379245055,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 181.51154085569976,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 426,
+      "inicio_utc": "2029-05-23T17:04:13.944",
+      "ls_grados": 126.86906927692411,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 182.05098801950007,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 429,
+      "inicio_utc": "2029-05-26T19:02:59.677",
+      "ls_grados": 128.34092874718309,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 182.5890345519715,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 432,
+      "inicio_utc": "2029-05-29T21:01:45.409",
+      "ls_grados": 129.81906100523415,
+      "horas_sol": 13.357386250000003,
+      "irradiancia_horizontal_media_wm2": 183.12432433981186,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 435,
+      "inicio_utc": "2029-06-01T23:00:31.141",
+      "ls_grados": 131.30360936432467,
+      "horas_sol": 13.186137708333336,
+      "irradiancia_horizontal_media_wm2": 183.65708277327246,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 438,
+      "inicio_utc": "2029-06-05T00:59:16.873",
+      "ls_grados": 132.7947156193009,
+      "horas_sol": 13.186137708333336,
+      "irradiancia_horizontal_media_wm2": 184.19947720420438,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 441,
+      "inicio_utc": "2029-06-08T02:58:02.605",
+      "ls_grados": 134.29251990367254,
+      "horas_sol": 13.186137708333336,
+      "irradiancia_horizontal_media_wm2": 184.7352851088957,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 444,
+      "inicio_utc": "2029-06-11T04:56:48.337",
+      "ls_grados": 135.7971605319469,
+      "horas_sol": 13.186137708333336,
+      "irradiancia_horizontal_media_wm2": 185.26294491047287,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 447,
+      "inicio_utc": "2029-06-14T06:55:34.069",
+      "ls_grados": 137.3087738324169,
+      "horas_sol": 13.186137708333336,
+      "irradiancia_horizontal_media_wm2": 185.78084646312712,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 450,
+      "inicio_utc": "2029-06-17T08:54:19.801",
+      "ls_grados": 138.82749397011875,
+      "horas_sol": 13.186137708333336,
+      "irradiancia_horizontal_media_wm2": 186.2873332124988,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 453,
+      "inicio_utc": "2029-06-20T10:53:05.533",
+      "ls_grados": 140.35345276008053,
+      "horas_sol": 13.186137708333336,
+      "irradiancia_horizontal_media_wm2": 186.78070414554873,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 456,
+      "inicio_utc": "2029-06-23T12:51:51.265",
+      "ls_grados": 141.88677947185874,
+      "horas_sol": 13.01488916666667,
+      "irradiancia_horizontal_media_wm2": 187.26303359224994,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 459,
+      "inicio_utc": "2029-06-26T14:50:36.997",
+      "ls_grados": 143.4276006282191,
+      "horas_sol": 13.01488916666667,
+      "irradiancia_horizontal_media_wm2": 187.72947128830762,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 462,
+      "inicio_utc": "2029-06-29T16:49:22.729",
+      "ls_grados": 144.97603980267363,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 188.1940294902508,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 465,
+      "inicio_utc": "2029-07-02T18:48:08.461",
+      "ls_grados": 146.53221741831558,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 188.64288038379934,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 468,
+      "inicio_utc": "2029-07-05T20:46:54.194",
+      "ls_grados": 148.0962505440638,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 189.07034571760462,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 471,
+      "inicio_utc": "2029-07-08T22:45:39.926",
+      "ls_grados": 149.66825262882503,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 189.47453177634736,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 474,
+      "inicio_utc": "2029-07-12T00:44:25.658",
+      "ls_grados": 151.24833324846756,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 189.8535271155671,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 477,
+      "inicio_utc": "2029-07-15T02:43:11.390",
+      "ls_grados": 152.83659777123188,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 190.2054085353942,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 480,
+      "inicio_utc": "2029-07-18T04:41:57.122",
+      "ls_grados": 154.43314706427367,
+      "horas_sol": 12.843640625000003,
+      "irradiancia_horizontal_media_wm2": 190.52824697556972,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 483,
+      "inicio_utc": "2029-07-21T06:40:42.854",
+      "ls_grados": 156.03807721340118,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 190.8240765511786,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 486,
+      "inicio_utc": "2029-07-24T08:39:28.586",
+      "ls_grados": 157.65147924638995,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 191.1054052048147,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 489,
+      "inicio_utc": "2029-07-27T10:38:14.318",
+      "ls_grados": 159.2734388459936,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 191.352247473252,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 492,
+      "inicio_utc": "2029-07-30T12:37:00.050",
+      "ls_grados": 160.90403604851696,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 191.56268694645843,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 495,
+      "inicio_utc": "2029-08-02T14:35:45.782",
+      "ls_grados": 162.54334492946583,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 191.73483371815735,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 498,
+      "inicio_utc": "2029-08-05T16:34:31.514",
+      "ls_grados": 164.19143327894312,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 191.86683463004061,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 501,
+      "inicio_utc": "2029-08-08T18:33:17.246",
+      "ls_grados": 165.8483622691004,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 191.95688195677158,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 504,
+      "inicio_utc": "2029-08-11T20:32:02.979",
+      "ls_grados": 167.51418612152406,
+      "horas_sol": 12.672392083333335,
+      "irradiancia_horizontal_media_wm2": 192.003223220756,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 507,
+      "inicio_utc": "2029-08-14T22:30:48.711",
+      "ls_grados": 169.18895173827852,
+      "horas_sol": 12.50114354166667,
+      "irradiancia_horizontal_media_wm2": 192.0181752463572,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 510,
+      "inicio_utc": "2029-08-18T00:29:34.443",
+      "ls_grados": 170.87269839157216,
+      "horas_sol": 12.50114354166667,
+      "irradiancia_horizontal_media_wm2": 191.99481295635152,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 513,
+      "inicio_utc": "2029-08-21T02:28:20.175",
+      "ls_grados": 172.56545734805567,
+      "horas_sol": 12.50114354166667,
+      "irradiancia_horizontal_media_wm2": 191.92290777129165,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 516,
+      "inicio_utc": "2029-08-24T04:27:05.907",
+      "ls_grados": 174.26725152262657,
+      "horas_sol": 12.50114354166667,
+      "irradiancia_horizontal_media_wm2": 191.80097579349024,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 519,
+      "inicio_utc": "2029-08-27T06:25:51.639",
+      "ls_grados": 175.97809512550208,
+      "horas_sol": 12.329895000000002,
+      "irradiancia_horizontal_media_wm2": 191.62931647517416,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 522,
+      "inicio_utc": "2029-08-30T08:24:37.371",
+      "ls_grados": 177.6979933101611,
+      "horas_sol": 12.329895000000002,
+      "irradiancia_horizontal_media_wm2": 191.41684471104136,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 525,
+      "inicio_utc": "2029-09-02T10:23:23.103",
+      "ls_grados": 179.42694182360785,
+      "horas_sol": 12.329895000000002,
+      "irradiancia_horizontal_media_wm2": 191.15136795648877,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 528,
+      "inicio_utc": "2029-09-05T12:22:08.835",
+      "ls_grados": 181.16492666071542,
+      "horas_sol": 12.329895000000002,
+      "irradiancia_horizontal_media_wm2": 190.83192236911248,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 531,
+      "inicio_utc": "2029-09-08T14:20:54.567",
+      "ls_grados": 182.91192372468166,
+      "horas_sol": 12.158646458333335,
+      "irradiancia_horizontal_media_wm2": 190.4660145301325,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 534,
+      "inicio_utc": "2029-09-11T16:19:40.299",
+      "ls_grados": 184.6678984961375,
+      "horas_sol": 12.158646458333335,
+      "irradiancia_horizontal_media_wm2": 190.05645149100215,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 537,
+      "inicio_utc": "2029-09-14T18:18:26.031",
+      "ls_grados": 186.43280571381453,
+      "horas_sol": 12.158646458333335,
+      "irradiancia_horizontal_media_wm2": 189.59049993299834,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 540,
+      "inicio_utc": "2029-09-17T20:17:11.763",
+      "ls_grados": 188.20658907003713,
+      "horas_sol": 12.158646458333335,
+      "irradiancia_horizontal_media_wm2": 189.06779152175966,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 543,
+      "inicio_utc": "2029-09-20T22:15:57.495",
+      "ls_grados": 189.98918092411265,
+      "horas_sol": 12.158646458333335,
+      "irradiancia_horizontal_media_wm2": 188.48814878895234,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 546,
+      "inicio_utc": "2029-09-24T00:14:43.227",
+      "ls_grados": 191.7805020353357,
+      "horas_sol": 12.158646458333335,
+      "irradiancia_horizontal_media_wm2": 187.8515947899812,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 549,
+      "inicio_utc": "2029-09-27T02:13:28.959",
+      "ls_grados": 193.58046131404578,
+      "horas_sol": 12.158646458333335,
+      "irradiancia_horizontal_media_wm2": 187.15836210541173,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 552,
+      "inicio_utc": "2029-09-30T04:12:14.691",
+      "ls_grados": 195.38895558594052,
+      "horas_sol": 11.98739791666667,
+      "irradiancia_horizontal_media_wm2": 186.4195248027138,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 555,
+      "inicio_utc": "2029-10-03T06:11:00.423",
+      "ls_grados": 197.2058693684884,
+      "horas_sol": 11.98739791666667,
+      "irradiancia_horizontal_media_wm2": 185.63781689867622,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 558,
+      "inicio_utc": "2029-10-06T08:09:46.155",
+      "ls_grados": 199.03107467129973,
+      "horas_sol": 11.98739791666667,
+      "irradiancia_horizontal_media_wm2": 184.80258359723476,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 561,
+      "inicio_utc": "2029-10-09T10:08:31.887",
+      "ls_grados": 200.86443083851523,
+      "horas_sol": 11.98739791666667,
+      "irradiancia_horizontal_media_wm2": 183.91498029201034,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 564,
+      "inicio_utc": "2029-10-12T12:07:17.619",
+      "ls_grados": 202.70578443802088,
+      "horas_sol": 11.816149375000002,
+      "irradiancia_horizontal_media_wm2": 182.9773536888642,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 567,
+      "inicio_utc": "2029-10-15T14:06:03.351",
+      "ls_grados": 204.55496918850085,
+      "horas_sol": 11.816149375000002,
+      "irradiancia_horizontal_media_wm2": 182.00004207315143,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 570,
+      "inicio_utc": "2029-10-18T16:04:49.083",
+      "ls_grados": 206.4118059178636,
+      "horas_sol": 11.816149375000002,
+      "irradiancia_horizontal_media_wm2": 180.97404720662757,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 573,
+      "inicio_utc": "2029-10-21T18:03:34.815",
+      "ls_grados": 208.2761025549503,
+      "horas_sol": 11.644900833333335,
+      "irradiancia_horizontal_media_wm2": 179.9075625547879,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 576,
+      "inicio_utc": "2029-10-24T20:02:20.547",
+      "ls_grados": 210.14765415933843,
+      "horas_sol": 11.644900833333335,
+      "irradiancia_horizontal_media_wm2": 178.82159362941732,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 579,
+      "inicio_utc": "2029-10-27T22:01:06.279",
+      "ls_grados": 212.0262429931274,
+      "horas_sol": 11.644900833333335,
+      "irradiancia_horizontal_media_wm2": 177.69494543884693,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 582,
+      "inicio_utc": "2029-10-30T23:59:52.011",
+      "ls_grados": 213.91163863699066,
+      "horas_sol": 11.644900833333335,
+      "irradiancia_horizontal_media_wm2": 176.53034055256558,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 585,
+      "inicio_utc": "2029-11-03T01:58:37.743",
+      "ls_grados": 215.80359815207473,
+      "horas_sol": 11.644900833333335,
+      "irradiancia_horizontal_media_wm2": 175.33071619919684,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 588,
+      "inicio_utc": "2029-11-06T03:57:23.475",
+      "ls_grados": 217.7018662887873,
+      "horas_sol": 11.644900833333335,
+      "irradiancia_horizontal_media_wm2": 174.09921499194178,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 591,
+      "inicio_utc": "2029-11-09T05:56:09.207",
+      "ls_grados": 219.60617574334952,
+      "horas_sol": 11.473652291666669,
+      "irradiancia_horizontal_media_wm2": 172.85678062313386,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 594,
+      "inicio_utc": "2029-11-12T07:54:54.939",
+      "ls_grados": 221.5162474626266,
+      "horas_sol": 11.473652291666669,
+      "irradiancia_horizontal_media_wm2": 171.6093597828822,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 597,
+      "inicio_utc": "2029-11-15T09:53:40.671",
+      "ls_grados": 223.43179099750327,
+      "horas_sol": 11.473652291666669,
+      "irradiancia_horizontal_media_wm2": 170.3416069731072,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 600,
+      "inicio_utc": "2029-11-18T11:52:26.403",
+      "ls_grados": 225.35250490474073,
+      "horas_sol": 11.473652291666669,
+      "irradiancia_horizontal_media_wm2": 169.05729716779734,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 603,
+      "inicio_utc": "2029-11-21T13:51:12.135",
+      "ls_grados": 227.27807719684415,
+      "horas_sol": 11.473652291666669,
+      "irradiancia_horizontal_media_wm2": 167.76032936807763,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 606,
+      "inicio_utc": "2029-11-24T15:49:57.867",
+      "ls_grados": 229.20818583921528,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 166.47930899932214,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 609,
+      "inicio_utc": "2029-11-27T17:48:43.599",
+      "ls_grados": 231.142499293444,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 165.2113769310712,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 612,
+      "inicio_utc": "2029-11-30T19:47:29.330",
+      "ls_grados": 233.0806770981418,
+      "horas_sol": 11.473652291666669,
+      "irradiancia_horizontal_media_wm2": 163.94730535626672,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 615,
+      "inicio_utc": "2029-12-03T21:46:15.062",
+      "ls_grados": 235.02237052944275,
+      "horas_sol": 11.473652291666669,
+      "irradiancia_horizontal_media_wm2": 162.69830175987497,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 618,
+      "inicio_utc": "2029-12-06T23:45:00.794",
+      "ls_grados": 236.96722323019145,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 161.46781670982037,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 621,
+      "inicio_utc": "2029-12-10T01:43:46.526",
+      "ls_grados": 238.91487195124324,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 160.28812549865046,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 624,
+      "inicio_utc": "2029-12-13T03:42:32.258",
+      "ls_grados": 240.8649472929942,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 159.12712168515944,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 627,
+      "inicio_utc": "2029-12-16T05:41:17.990",
+      "ls_grados": 242.81707448689636,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 157.9886582729982,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 630,
+      "inicio_utc": "2029-12-19T07:40:03.722",
+      "ls_grados": 244.77087420347218,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 156.87843078035473,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 633,
+      "inicio_utc": "2029-12-22T09:38:49.454",
+      "ls_grados": 246.72596337614675,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 155.8421279364608,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 636,
+      "inicio_utc": "2029-12-25T11:37:35.186",
+      "ls_grados": 248.68195602728662,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 154.8392101170135,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 639,
+      "inicio_utc": "2029-12-28T13:36:20.918",
+      "ls_grados": 250.63846409252017,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 153.8783877931586,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 642,
+      "inicio_utc": "2029-12-31T15:35:06.650",
+      "ls_grados": 252.59509826442397,
+      "horas_sol": 11.302403750000002,
+      "irradiancia_horizontal_media_wm2": 152.98058783031215,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 645,
+      "inicio_utc": "2030-01-03T17:33:52.382",
+      "ls_grados": 254.55146888365533,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 152.1712436494348,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 648,
+      "inicio_utc": "2030-01-06T19:32:38.113",
+      "ls_grados": 256.5071868590811,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 151.40825149536738,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 651,
+      "inicio_utc": "2030-01-09T21:31:23.845",
+      "ls_grados": 258.4618646145201,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 150.6931863162927,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 654,
+      "inicio_utc": "2030-01-12T23:30:09.577",
+      "ls_grados": 260.4151169236814,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 150.02796817020862,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 657,
+      "inicio_utc": "2030-01-16T01:28:55.309",
+      "ls_grados": 262.36656178519786,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 149.46491002779135,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 660,
+      "inicio_utc": "2030-01-19T03:27:41.041",
+      "ls_grados": 264.3158212403447,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 148.98194778392124,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 663,
+      "inicio_utc": "2030-01-22T05:26:26.773",
+      "ls_grados": 266.2625221815727,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 148.5526951850203,
+      "noche_polar": false,
+      "dia_polar": false
+    },
+    {
+      "sol": 666,
+      "inicio_utc": "2030-01-25T07:25:12.505",
+      "ls_grados": 268.2062971412118,
+      "horas_sol": 11.131155208333336,
+      "irradiancia_horizontal_media_wm2": 148.1777955816875,
+      "noche_polar": false,
+      "dia_polar": false
+    }
+  ],
+  "resumen": {
+    "cantidad_soles": 223,
+    "irradiancia_horizontal_media_wm2": 170.3910755927417,
+    "irradiancia_horizontal_min_wm2": 147.45413355396093,
+    "irradiancia_horizontal_max_wm2": 192.0181752463572,
+    "horas_sol_min": 10.959906666666669,
+    "horas_sol_max": 13.699883333333336,
+    "soles_sin_sol": 0,
+    "soles_dia_polar": 0
+  }
+}
