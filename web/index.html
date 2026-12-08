@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070a">
+  <meta name="description" content="Explorador de luz, visibilidad de la Tierra y comunicaciones en sitios marcianos.">
+  <title>Mars Site Navigator</title>
+  <style>
+    :root { color-scheme: dark; --fondo:#05070a; --panel:#0c1118; --borde:#202d39; --texto:#eaf5ff; --suave:#92a6b8; --azul:#00f0ff; --naranja:#ff7b00; --verde:#88e5a1; }
+    * { box-sizing:border-box; }
+    html,body { max-width:100%; overflow-x:hidden; }
+    body { margin:0; background:var(--fondo); color:var(--texto); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:var(--azul); }
+    .aviso { position:sticky; top:0; z-index:5; padding:.72rem 1rem; background:#281a08; border-bottom:1px solid #704512; text-align:center; font-size:.9rem; font-weight:650; overflow-wrap:anywhere; }
+    header, main, footer { width:min(1180px,calc(100% - 2rem)); margin-inline:auto; }
+    header { padding:1.5rem 0 1rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .marca { display:flex; align-items:center; gap:.8rem; min-width:0; }
+    .marca>div:last-child { min-width:0; }
+    .subtitulo { overflow-wrap:anywhere; }
+    .logo { width:2.8rem; aspect-ratio:1; border:2px solid var(--azul); border-radius:50%; position:relative; box-shadow:0 0 20px #00f04433; }
+    .logo::before { content:""; position:absolute; width:1.55rem; height:.72rem; border:1px solid var(--naranja); border-radius:50%; left:.5rem; top:.86rem; transform:rotate(-28deg); }
+    h1 { font-size:clamp(1.35rem,3vw,2rem); margin:0; letter-spacing:.025em; }
+    .subtitulo { color:var(--suave); margin:.1rem 0 0; font-size:.9rem; }
+    .pill { border:1px solid #28545d; border-radius:99px; color:var(--azul); padding:.32rem .7rem; white-space:nowrap; font-size:.8rem; }
+    main { padding-bottom:2.2rem; }
+    .panel { min-width:0; background:var(--panel); border:1px solid var(--borde); border-radius:14px; padding:1.15rem; margin:1rem 0; }
+    .controles { display:grid; grid-template-columns:1fr 1fr; gap:1rem; align-items:end; }
+    label { display:grid; gap:.35rem; color:var(--suave); font-size:.88rem; }
+    select { width:100%; min-height:2.7rem; color:var(--texto); background:#080d12; border:1px solid #3a4b5b; border-radius:8px; padding:.55rem .7rem; font:inherit; }
+    h2 { margin:0 0 .8rem; font-size:1.18rem; }
+    h3 { font-size:1rem; margin:.1rem 0 .5rem; }
+    .mapa-layout { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(240px,.8fr); gap:1rem; align-items:center; }
+    .mapa-layout>* { min-width:0; }
+    #mapa { display:block; width:100%; height:auto; border:1px solid var(--borde); border-radius:10px; background:#070b10; touch-action:manipulation; }
+    #mapa .grilla { stroke:#1b2933; stroke-width:1; }
+    #mapa .continente { fill:#111d25; stroke:#263642; stroke-width:1.2; }
+    #mapa .punto { fill:var(--naranja); stroke:#fff2; stroke-width:5; cursor:pointer; }
+    #mapa .punto.seleccionado { fill:var(--azul); stroke:#00f0ff44; stroke-width:8; }
+    #mapa text { fill:#aabac6; font:13px system-ui,sans-serif; pointer-events:none; }
+    .sitio-info { color:var(--suave); }
+    .sitio-info strong { color:var(--texto); }
+    .rejilla-tarjetas { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.75rem; }
+    .tarjeta { border:1px solid var(--borde); border-radius:10px; background:#080d12; padding:.85rem; min-height:100px; }
+    .tarjeta span { display:block; color:var(--suave); font-size:.8rem; }
+    .tarjeta strong { display:block; margin-top:.35rem; font-size:1.3rem; line-height:1.2; color:var(--azul); }
+    .tarjeta small { color:var(--suave); }
+    canvas { display:block; width:100%; height:310px; }
+    .leyenda { display:flex; flex-wrap:wrap; gap:.7rem 1.2rem; color:var(--suave); font-size:.82rem; margin:.5rem 0 0; }
+    .muestra { display:inline-block; width:1.25rem; height:3px; vertical-align:middle; margin-right:.35rem; background:var(--azul); }
+    .muestra.naranja { background:var(--naranja); }
+    .muestra.fina { height:1px; opacity:.65; }
+    .muestra.discontinua { height:0; border-top:1px dashed var(--azul); background:none; }
+    .tabla-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:.9rem; }
+    th,td { padding:.62rem .7rem; text-align:left; border-bottom:1px solid var(--borde); vertical-align:top; }
+    th { color:var(--azul); font-weight:650; }
+    td { color:#d7e4ee; }
+    .ventana { display:block; color:var(--suave); font-size:.8rem; white-space:nowrap; }
+    .conjunciones { display:flex; flex-wrap:wrap; gap:.6rem; }
+    .conjuncion { padding:.65rem .8rem; border:1px solid var(--borde); border-radius:9px; background:#080d12; }
+    .conjuncion strong { color:var(--naranja); }
+    .muted { color:var(--suave); }
+    .error { color:#ff9b8b; }
+    footer { border-top:1px solid var(--borde); padding:1.2rem 0 2rem; color:var(--suave); font-size:.85rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1rem; }
+    @media (max-width:760px) {
+      header { align-items:flex-start; }
+      .pill { display:none; }
+      .controles { grid-template-columns:1fr; }
+      .mapa-layout { grid-template-columns:1fr; }
+      .rejilla-tarjetas { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .tarjeta:last-child { grid-column:span 2; }
+      .panel { padding:.9rem; }
+      canvas { height:270px; }
+      th,td { padding:.55rem .5rem; }
+    }
+    @media (max-width:440px) { .controles { grid-template-columns:1fr; } .rejilla-tarjetas { gap:.5rem; } .tarjeta { padding:.7rem; } .tarjeta strong { font-size:1.1rem; } }
+  </style>
+</head>
+<body>
+  <div class="aviso">Herramienta en desarrollo. Validación pendiente (mayo de 2027). Sin atmósfera en la geometría, polvo por escenarios fijos y sin factor de vista del cielo.</div>
+  <header>
+    <div class="marca"><div class="logo" aria-hidden="true"></div><div><h1>Mars Site Navigator</h1><p class="subtitulo">Luz, relieve y comunicaciones desde la superficie marciana</p></div></div>
+    <span class="pill">MARTE · FASE DE VALIDACIÓN</span>
+  </header>
+  <main>
+    <section class="panel controles" aria-label="Selección de sitio y polvo">
+      <label for="sitio">Sitio de aterrizaje<select id="sitio"></select></label>
+      <label for="polvo">Escenario de polvo<select id="polvo"></select></label>
+    </section>
+    <section class="panel">
+      <h2>Mapa de sitios</h2>
+      <div class="mapa-layout">
+        <svg id="mapa" viewBox="0 0 720 360" role="img" aria-label="Mapa equirectangular simple de Marte con cuatro sitios">
+          <path class="continente" d="M65 65l46-22 32 10 15 26 35 8 8 26-23 20-5 31-37 6-10 27-37-3-14-28-29-11-9-34 22-22-8-20z M274 45l45 7 13 20 36 7 18 27-20 22 14 31-26 18-33-12-14 24-35-13-5-31-25-18 10-31 27-15z M474 76l32-20 39 12 10 28 31 14 16 33-26 21-36-10-19 23-31-16-31 3-15-28 18-22z M158 256l42-20 37 12 19 29-20 31-48 5-34-21z M385 255l35-19 48 10 21 27-20 28-54 6-28-23z"/>
+          <g class="grilla">
+            <path d="M0 90H720M0 180H720M0 270H720M180 0V360M360 0V360M540 0V360" fill="none"/>
+          </g>
+          <g id="puntos-mapa"></g>
+          <text x="8" y="18">90°N</text><text x="8" y="354">90°S</text><text x="8" y="195">0°</text>
+          <text x="174" y="350">90°O</text><text x="348" y="350">0°</text><text x="527" y="350">90°E</text>
+        </svg>
+        <div class="sitio-info" id="sitio-info" aria-live="polite"></div>
+      </div>
+    </section>
+    <section class="rejilla-tarjetas" aria-label="Resumen del sitio">
+      <div class="tarjeta"><span>Luz global media</span><strong id="luz-media">—</strong><small id="luz-nombre"></small></div>
+      <div class="tarjeta"><span>Peor sol del año</span><strong id="peor-sol">—</strong><small id="peor-fecha"></small></div>
+      <div class="tarjeta"><span>Soles sin Sol</span><strong id="soles-sin-sol">—</strong><small>con horizonte MOLA</small></div>
+      <div class="tarjeta"><span>Tierra visible</span><strong id="tierra-media">—</strong><small>promedio por sol, con MOLA</small></div>
+      <div class="tarjeta"><span>Próxima conjunción</span><strong id="proxima-conjuncion">—</strong><small id="detalle-conjuncion"></small></div>
+    </section>
+    <section class="panel">
+      <h2>Año marciano · un sol de cada tres</h2>
+      <p class="muted">Horas de Sol y luz global para <span id="nombre-grafica">el sitio</span>. Las líneas finas muestran la geometría sin relieve.</p>
+      <canvas id="grafica-anual" aria-label="Gráfica anual de horas de Sol y luz global"></canvas>
+      <div class="leyenda">
+        <span><i class="muestra naranja"></i>Horas de Sol con MOLA</span>
+        <span><i class="muestra naranja fina"></i>Horas geométricas</span>
+        <span><i class="muestra"></i>Luz global con MOLA</span>
+        <span><i class="muestra discontinua"></i>Luz geométrica</span>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Enlace Tierra–Marte · 2026–2030</h2>
+      <p class="muted">Distancia y demora de luz de ida, con una muestra mensual.</p>
+      <canvas id="grafica-enlace" aria-label="Gráfica mensual de distancia y demora de luz"></canvas>
+      <h3>Próximas conjunciones</h3>
+      <div class="conjunciones" id="lista-conjunciones"></div>
+    </section>
+    <section class="panel">
+      <h2>Pases de orbitadores</h2>
+      <p class="muted">Ventana real de cobertura por nave; los días finales se muestran incluidos.</p>
+      <div class="tabla-wrap"><table><thead><tr><th>Nave</th><th>Ventana UTC</th><th>Pases por día (media)</th><th>Duración media</th><th>Sitio / máscara</th></tr></thead><tbody id="tabla-pases"></tbody></table></div>
+    </section>
+    <section class="panel">
+      <h2>Qué valida cada número</h2>
+      <div class="tabla-wrap"><table><thead><tr><th>Prueba</th><th>Fuente</th><th>Resultado</th></tr></thead><tbody>
+        <tr><td>Estaciones marcianas</td><td><a href="https://www.planetary.org/articles/mars-calendar">The Planetary Society · Mars Calendar</a></td><td>17 de 17 fechas de Ls coinciden en el día UTC.</td></tr>
+        <tr><td>Luz en Viking Lander 1</td><td><a href="https://ntrs.nasa.gov/citations/19890018252">NASA TM-102299</a></td><td>La integración SPICE reproduce las tablas publicadas dentro de −1,7 % a +1,1 %.</td></tr>
+        <tr><td>Efemérides y distancia Tierra–Marte</td><td><a href="https://ssd.jpl.nasa.gov/horizons/app.html">JPL Horizons</a></td><td>Posiciones de referencia coinciden hasta 0,0002 km; el enlace Tierra–Marte se valida con tolerancia menor de 1 km.</td></tr>
+        <tr><td>Conjunción solar y pausa de comunicaciones</td><td><a href="https://science.nasa.gov/solar-system/skywatching/">NASA · noviembre de 2023</a></td><td>La prueba encuentra cuatro conjunciones entre 2023 y 2030; la pausa publicada sirve como contexto, no como calibración de la geometría.</td></tr>
+        <tr><td>Relieve de Jezero</td><td><a href="https://photojournal.jpl.nasa.gov/catalog/PIA26476">NASA PIA26476</a> · <a href="https://www.dlr.de/en/latest/news/2020/03/20200929_perseverance-landing-site-jezero-crater">DLR</a></td><td>Piso MOLA −2.571 m; el máximo del horizonte aparece entre 5 y 30 km en 8 de 8 rumbos.</td></tr>
+        <tr><td>Relevo orbital</td><td><a href="https://science.nasa.gov/mars/">NASA · Mars Relay Network</a></td><td>La referencia indica 2–4 pases diarios; la regresión de Jezero queda en el intervalo de aceptación de 1,5–4,5.</td></tr>
+      </tbody></table></div>
+    </section>
+  </main>
+  <footer><span>Proyecto independiente. No está afiliado a la NASA ni respaldado por ella.</span><span>Licencia MIT · Repositorio: enlace pendiente de publicación.</span></footer>
+  <script>
+    "use strict";
+    const nombres = {Gale:"Gale", Jezero:"Jezero", Utopia:"Utopia", Phoenix:"Phoenix"};
+    const coordenadas = {Gale:[-4.5895,137.4417], Jezero:[18.4447,77.4508], Utopia:[25.102,109.914], Phoenix:[68.2188,234.2508]};
+    const paleta = {azul:"#00f0ff", naranja:"#ff7b00", texto:"#92a6b8", grilla:"#202d39"};
+    const sitioSel = document.querySelector("#sitio"), polvoSel = document.querySelector("#polvo");
+    const fechaCorta = texto => new Intl.DateTimeFormat("es", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"}).format(new Date(texto.slice(0,10)+"T00:00:00Z"));
+    const numero = (valor, dec=1) => new Intl.NumberFormat("es", {minimumFractionDigits:dec, maximumFractionDigits:dec}).format(valor);
+    const etiquetaVentana = ventana => {
+      const fin = new Date(ventana.fin_exclusivo+"Z"); fin.setUTCDate(fin.getUTCDate()-1);
+      return `${fechaCorta(ventana.inicio.slice(0,10))} – ${fechaCorta(fin.toISOString().slice(0,10))}`;
+    };
+    let datosSitios, datosEnlace, datosPases;
+    function pintarMapa() {
+      const puntos = document.querySelector("#puntos-mapa"); puntos.replaceChildren();
+      for (const [nombre,[lat,lon]] of Object.entries(coordenadas)) {
+        const x=(lon-180+360)%360/360*720, y=(90-lat)/180*360;
+        const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+        const circulo=document.createElementNS("http://www.w3.org/2000/svg","circle");
+        circulo.setAttribute("cx",x); circulo.setAttribute("cy",y); circulo.setAttribute("r","7"); circulo.setAttribute("class","punto"+(sitioSel.value===nombre?" seleccionado":""));
+        circulo.setAttribute("tabindex","0"); circulo.setAttribute("role","button"); circulo.setAttribute("aria-label",`Seleccionar ${nombre}`);
+        circulo.addEventListener("click",()=>{sitioSel.value=nombre; actualizar();});
+        circulo.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sitioSel.value=nombre;actualizar();}});
+        const texto=document.createElementNS("http://www.w3.org/2000/svg","text"); texto.setAttribute("x",x+9); texto.setAttribute("y",y-9); texto.textContent=nombre;
+        g.append(circulo,texto); puntos.append(g);
+      }
+    }
+    function rejilla(ctx,w,h,izq,der,arr,aba,top,maxY,etiqueta,formato) {
+      ctx.strokeStyle=paleta.grilla; ctx.fillStyle=paleta.texto; ctx.lineWidth=1; ctx.font="11px system-ui";
+      for(let i=0;i<=4;i++){const y=arr+(h-arr-aba)*i/4;ctx.beginPath();ctx.moveTo(izq,y);ctx.lineTo(w-der,y);ctx.stroke();ctx.fillText(formato(maxY*(4-i)/4),4,y+4);}
+      ctx.fillText(etiqueta,izq,14);
+    }
+    function prepararCanvas(canvas) {
+      const ratio=window.devicePixelRatio||1, rect=canvas.getBoundingClientRect();
+      canvas.width=Math.max(1,Math.round(rect.width*ratio));canvas.height=Math.max(1,Math.round(rect.height*ratio));
+      const ctx=canvas.getContext("2d");ctx.setTransform(ratio,0,0,ratio,0,0);return {ctx,w:rect.width,h:rect.height};
+    }
+    function linea(ctx,valores,color,ancho,discontinua,x0,y0,dx,dy,maximo) {
+      ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=ancho;ctx.setLineDash(discontinua?[4,4]:[]);
+      valores.forEach((v,i)=>{const x=x0+(valores.length<2?0:i/(valores.length-1))*dx,y=y0-dy*Math.max(0,Math.min(1,v/maximo));i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();ctx.setLineDash([]);
+    }
+    function dibujarAnual(sitio) {
+      const {ctx,w,h}=prepararCanvas(document.querySelector("#grafica-anual"));
+      const L=42,R=43,T=25,B=37,ancho=w-L-R,alto=h-T-B;
+      ctx.clearRect(0,0,w,h);rejilla(ctx,w,h,L,R,T,B,T,25,"Horas de Sol / 0–25 h",v=>numero(v,0));
+      const d=sitio.soles, tau=polvoSel.value;
+      linea(ctx,d.map(x=>x.horas_sol_geometrico),paleta.naranja,1,true,L,T+alto,ancho,alto,25);
+      linea(ctx,d.map(x=>x.horas_sol_mola),paleta.naranja,2,false,L,T+alto,ancho,alto,25);
+      linea(ctx,d.map(x=>x.luz_global_geometrico_wm2[tau]),"#56a6ad",1,true,L,T+alto,ancho,alto,500);
+      linea(ctx,d.map(x=>x.luz_global_mola_wm2[tau]),paleta.azul,2,false,L,T+alto,ancho,alto,500);
+      ctx.fillStyle=paleta.texto;ctx.font="11px system-ui";
+      for(let i=0;i<=4;i++){const y=T+alto*i/4;ctx.fillText(numero(500*(4-i)/4,0),w-R+5,y+4);}
+      ctx.fillText("Luz (W/m²)",w-R+2,14);
+      for(let i=0;i<=6;i++){const idx=Math.round((d.length-1)*i/6),x=L+ancho*i/6;ctx.fillText(fechaCorta(d[idx].fecha_utc).replace(" de "," "),Math.max(0,x-24),h-8);}
+    }
+    function dibujarEnlace() {
+      const {ctx,w,h}=prepararCanvas(document.querySelector("#grafica-enlace"));
+      const L=50,R=48,T=25,B=34,ancho=w-L-R,alto=h-T-B,m=datosEnlace.muestras;
+      ctx.clearRect(0,0,w,h);rejilla(ctx,w,h,L,R,T,B,T,2.6,"Distancia (UA)",v=>numero(v,1));
+      linea(ctx,m.map(x=>x.distancia_ua),paleta.azul,2,false,L,T+alto,ancho,alto,2.6);
+      ctx.fillStyle=paleta.texto;ctx.font="11px system-ui";
+      for(let i=0;i<=4;i++){const y=T+alto*i/4;ctx.fillText(numero(22*(4-i)/4,0),w-R+4,y+4);}
+      ctx.fillText("Demora (min)",w-R,14);
+      for(let i=0;i<=5;i++){const idx=Math.min(m.length-1,i*12),x=L+ancho*i/5;ctx.fillText(m[idx].fecha_utc.slice(0,4),x-12,h-8);}
+    }
+    function mostrarConjunciones() {
+      const hoy=new Date().toISOString().slice(0,10), lista=document.querySelector("#lista-conjunciones");lista.replaceChildren();
+      const futuras=datosEnlace.conjunciones.filter(c=>c.fecha>=hoy);
+      for(const c of futuras){const d=document.createElement("div");d.className="conjuncion";d.innerHTML=`<strong>${fechaCorta(c.fecha)}</strong><br><span class="muted">mínimo ${numero(c.angulo_minimo_grados,2)}° · ${numero(c.dias_bajo_3_grados,1)} días bajo 3°</span>`;lista.append(d);}
+      if(!futuras.length)lista.textContent="No hay conjunciones futuras en el intervalo exportado.";
+    }
+    function mostrarPases(nombre) {
+      const cuerpo=document.querySelector("#tabla-pases");cuerpo.replaceChildren();
+      for(const [nave,grupo] of Object.entries(datosPases.pases_por_nave)) {
+        const fila=grupo.resultados.find(x=>x.sitio===nombre&&x.mascara_deg===10);
+        if(!fila)continue;
+        const tr=document.createElement("tr");
+        const fecha=etiquetaVentana(grupo.ventana_utc);
+        tr.innerHTML=`<td>${nave}</td><td>${fecha}<span class="ventana">${grupo.ventana_utc.dias} días · UTC</span></td><td>${numero(fila.resumen.pases_dia_media,2)}</td><td>${numero(fila.resumen.duracion_media_min,1)} min</td><td>${nombre} · ${numero(fila.mascara_deg,0)}°</td>`;
+        cuerpo.append(tr);
+      }
+    }
+    function actualizar() {
+      const nombre=sitioSel.value,s=datosSitios.sitios[nombre],escenario=polvoSel.value,res=s.resumen_por_escenario[escenario];
+      document.querySelector("#sitio-info").innerHTML=`<h3>${nombre}</h3><p><strong>${numero(s.latitud_deg,2)}°</strong> latitud · <strong>${numero(s.longitud_este_deg,2)}°E</strong></p><p>Año marciano desde ${fechaCorta(datosSitios.periodo.inicio_utc)}; muestra un sol de cada ${datosSitios.periodo.paso_soles}. El punto del mapa es seleccionable.</p><p>Horas de Sol con relieve: ${numero(s.resumen_mola.horas_sol_min,1)}–${numero(s.resumen_mola.horas_sol_max,1)} h/sol.<br>Promedio de luz para ${escenario.replaceAll("_"," ")}: ${numero(res.luz_media_wm2,1)} W/m².</p>`;
+      document.querySelector("#luz-media").textContent=`${numero(res.luz_media_wm2,1)} W/m²`;
+      document.querySelector("#luz-nombre").textContent=escenario.replaceAll("_"," ");
+      document.querySelector("#peor-sol").textContent=`${numero(res.luz_minima_wm2,1)} W/m²`;
+      document.querySelector("#peor-fecha").textContent=`sol ${res.sol_peor} · ${fechaCorta(res.fecha_peor_utc.slice(0,10))}`;
+      document.querySelector("#soles-sin-sol").textContent=numero(s.resumen_mola.soles_sin_sol,0);
+      document.querySelector("#tierra-media").textContent=`${numero(s.soles.reduce((a,x)=>a+x.horas_tierra_mola,0)/s.soles.length,1)} h/sol`;
+      const hoy=new Date().toISOString().slice(0,10),c=datosEnlace.conjunciones.find(x=>x.fecha>=hoy);
+      document.querySelector("#proxima-conjuncion").textContent=c?fechaCorta(c.fecha):"—";
+      document.querySelector("#detalle-conjuncion").textContent=c?`mínimo ${numero(c.angulo_minimo_grados,2)}°`:"fuera del intervalo";
+      document.querySelector("#nombre-grafica").textContent=nombre;
+      pintarMapa();dibujarAnual(s);dibujarEnlace();mostrarConjunciones();mostrarPases(nombre);
+    }
+    async function iniciar() {
+      try {
+        const respuestas=await Promise.all(["sitios.json","enlace.json","pases.json"].map(x=>fetch(`datos/${x}`).then(r=>{if(!r.ok)throw Error(`No se pudo leer datos/${x}`);return r.json();})));
+        [datosSitios,datosEnlace,datosPases]=respuestas;
+        for(const nombre of Object.keys(datosSitios.sitios)){const o=document.createElement("option");o.value=nombre;o.textContent=nombre;sitioSel.append(o);}
+        for(const [nombre,datos] of Object.entries(datosSitios.escenarios_polvo)){const o=document.createElement("option");o.value=nombre;o.textContent=`${nombre.replaceAll("_"," ")} (τ = ${numero(datos.tau,1)})`;polvoSel.append(o);}
+        sitioSel.addEventListener("change",actualizar);polvoSel.addEventListener("change",actualizar);
+        window.addEventListener("resize",()=>{if(datosSitios)actualizar();});actualizar();
+      } catch(error) { document.querySelector("main").insertAdjacentHTML("afterbegin",`<p class="panel error">No se pudieron cargar los datos. Abre esta página desde un servidor estático local o publicado. ${error.message}</p>`); }
+    }
+    iniciar();
+  </script>
+</body>
+</html>
