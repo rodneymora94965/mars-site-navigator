@@ -27,9 +27,11 @@ Los escenarios Opportunity y tormenta de 2007 son valores de referencia, no una 
 
 ## Pases de orbitadores
 
-`mars_site.pases.pases` calcula pases completos sobre una ubicación del sitio con el SPK de la nave cargado en SPICE. Omite los pases que ya estaban en curso al inicio del intervalo o siguen en curso al final. `resumen_pases` agrupa el resultado por fecha UTC y suma la duración diaria.
+`mars_site.pases.pases` calcula pases completos sobre una ubicación con los SPK disponibles en `data/kernels/naves/`. Omite eventos que cruzan los bordes del intervalo. `scripts/pases_reales.py` genera `data/pases_2026-08-20_2026-09-19.json` y resume pases con máscaras de 0° y 10° para Jezero, Gale y Utopia. MRO se calcula del 1-jun al 1-jul de 2026 y Odyssey del 1-nov al 1-dic de 2026, usando para cada nave su ventana de cobertura de 30 días.
 
-Con los kernels locales del proyecto cargados, `spiceypy.bodn2c` confirma los códigos NAIF usados por el módulo: `MRO` = −74, `MARS ODYSSEY` = −53, `TRACE GAS ORBITER` = −143 y `MARS EXPRESS` = −41. No se descargaron ni cargaron SPK de naves para esta confirmación; la validación de cobertura y pases reales queda pendiente de contar con esos kernels.
+La comparación con NASA Science, “Mars Relay Network” (5-jun-2026), usa Jezero y máscara de 10°; la página indica entre 2 y 4 pases diarios por orbitador, pero no especifica sitio ni máscara. La prueba usa el intervalo amplio de 1,5 a 4,5 pases/día por esa limitación.
+
+TGO queda pendiente. El SPK local `em16_tgo_cog_454_01_20220101_20260919_v01.bsp` solo contiene el centro de gravedad `-143000` relativo a TGO `-143`, por lo que no permite obtener su posición respecto de Marte por sí solo. El `aareadme.txt` de NAIF identifica como trayectoria operacional mars-céntrica de TGO el archivo [`em16_tgo_fsp_450_01_20260406_20260919_v01.bsp`](https://naif.jpl.nasa.gov/pub/naif/EXOMARS2016/kernels/spk/em16_tgo_fsp_450_01_20260406_20260919_v01.bsp) (67 MB), con cuerpo `-143` y centro Marte (`499`; `4` es el baricentro). Contiene datos reconstruidos y predichos. No se descargó. La prueba TGO se salta con un mensaje que identifica este kernel pendiente.
 
 ## Horizonte topográfico
 

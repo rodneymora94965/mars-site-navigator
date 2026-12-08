@@ -6,7 +6,7 @@ from typing import Any
 
 import spiceypy
 
-from mars_site.kernels import cargar
+from mars_site.kernels import cargar, cargar_naves
 from mars_site.sol import sol_local
 
 
@@ -114,6 +114,7 @@ def pases(
     if paso_s <= 0.0:
         raise ValueError("paso_s debe ser positivo")
     cargar()
+    cargar_naves()
     codigo = _codigo_nave(nave)
     et_inicio, et_fin = spiceypy.str2et(desde_utc), spiceypy.str2et(hasta_utc)
     if et_fin <= et_inicio:
