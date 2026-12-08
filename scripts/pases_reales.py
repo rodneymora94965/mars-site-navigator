@@ -20,12 +20,13 @@ from mars_site.pases import pases  # noqa: E402
 VENTANAS = {
     "MRO": ("2026-06-01T00:00:00", "2026-07-01T00:00:00"),
     "ODYSSEY": ("2026-11-01T00:00:00", "2026-12-01T00:00:00"),
+    "TGO": ("2026-08-20T00:00:00", "2026-09-19T00:00:00"),
 }
 SPK_POR_NAVE = {
     "MRO": "mro_psp79_ssd_mro95a.bsp",
     "ODYSSEY": "m01_map_rec.bsp",
+    "TGO": "em16_tgo_fsp_450_01_20260406_20260919_v01.bsp",
 }
-SPK_TGO_PENDIENTE = "em16_tgo_fsp_450_01_20260406_20260919_v01.bsp"
 SITIOS = (
     {"sitio": "Jezero", "latitud_deg": 18.4447, "longitud_este_deg": 77.4508},
     {"sitio": "Gale", "latitud_deg": -4.5895, "longitud_este_deg": 137.4417},
@@ -117,11 +118,6 @@ def generar_resultados() -> dict[str, Any]:
         "ventanas_por_nave_utc": {
             nave: {"inicio": inicio, "fin_exclusivo": fin, "dias": 30}
             for nave, (inicio, fin) in VENTANAS.items()
-        },
-        "tgo": {
-            "estado": "pendiente",
-            "kernel_necesario": SPK_TGO_PENDIENTE,
-            "motivo": "El SPK COG local solo da -143000 respecto de -143, no la órbita de TGO respecto de Marte.",
         },
         "referencia_nasa": {
             "pagina": "NASA Science, Mars Relay Network (5-jun-2026)",

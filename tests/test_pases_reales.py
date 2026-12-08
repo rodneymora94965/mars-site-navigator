@@ -7,29 +7,29 @@ import spiceypy
 
 from mars_site.kernels import _DIRECTORIO_KERNELS, cargar, cargar_naves
 from mars_site.pases import NAVES
-from scripts.pases_reales import SPK_POR_NAVE, SPK_TGO_PENDIENTE, VENTANAS, generar_resultados
+from scripts.pases_reales import SPK_POR_NAVE, VENTANAS, generar_resultados
 
 
-def _exigir_mro_odyssey():
+def _exigir_kernels_naves():
     faltantes = [
         nombre
         for nombre in SPK_POR_NAVE.values()
         if not (_DIRECTORIO_KERNELS / "naves" / nombre).is_file()
     ]
     if faltantes:
-        pytest.skip(f"faltan kernels de MRO/Odyssey: {', '.join(faltantes)}")
+        pytest.skip(f"faltan kernels de MRO, Odyssey o TGO: {', '.join(faltantes)}")
     cargar()
     cargar_naves()
 
 
 @pytest.fixture(scope="session")
 def resultados_reales():
-    _exigir_mro_odyssey()
+    _exigir_kernels_naves()
     return generar_resultados()
 
 
-def test_cobertura_mro_y_odyssey_en_sus_ventanas():
-    _exigir_mro_odyssey()
+def test_cobertura_y_centro_de_todas_las_naves():
+    _exigir_kernels_naves()
     for nave, archivo in SPK_POR_NAVE.items():
         inicio, fin = (spiceypy.str2et(x) for x in VENTANAS[nave])
         cobertura = spiceypy.spkcov(str(_DIRECTORIO_KERNELS / "naves" / archivo), NAVES[nave])
@@ -38,14 +38,11 @@ def test_cobertura_mro_y_odyssey_en_sus_ventanas():
             and spiceypy.wnfetd(cobertura, i)[1] >= fin
             for i in range(spiceypy.wncard(cobertura))
         ), f"{nave} no cubre su ventana de 30 días"
-
-
-def test_tgo_pendiente_por_kernel_de_trayectoria_marscentrica():
-    if not (_DIRECTORIO_KERNELS / "naves" / SPK_TGO_PENDIENTE).is_file():
-        pytest.skip(
-            f"TGO pendiente: falta {SPK_TGO_PENDIENTE}; el SPK COG local solo da -143000 relativo a -143."
-        )
-    pytest.skip("TGO: integrar la trayectoria mars-céntrica una vez disponible el SPK y validar su centro.")
+    et_tgo = spiceypy.str2et("2026-09-01T00:00:00")
+    _, descriptor, _ = spiceypy.spksfs(NAVES["TGO"], et_tgo, 80)
+    cuerpo, centro, _, *_ = spiceypy.spkuds(descriptor)
+    assert cuerpo == -143
+    assert centro == 499
 
 
 def test_pases_diarios_compatibles_con_referencia_nasa(resultados_reales):

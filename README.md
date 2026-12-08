@@ -31,7 +31,7 @@ Los escenarios Opportunity y tormenta de 2007 son valores de referencia, no una 
 
 La comparación con NASA Science, “Mars Relay Network” (5-jun-2026), usa Jezero y máscara de 10°; la página indica entre 2 y 4 pases diarios por orbitador, pero no especifica sitio ni máscara. La prueba usa el intervalo amplio de 1,5 a 4,5 pases/día por esa limitación.
 
-TGO queda pendiente. El SPK local `em16_tgo_cog_454_01_20220101_20260919_v01.bsp` solo contiene el centro de gravedad `-143000` relativo a TGO `-143`, por lo que no permite obtener su posición respecto de Marte por sí solo. El `aareadme.txt` de NAIF identifica como trayectoria operacional mars-céntrica de TGO el archivo [`em16_tgo_fsp_450_01_20260406_20260919_v01.bsp`](https://naif.jpl.nasa.gov/pub/naif/EXOMARS2016/kernels/spk/em16_tgo_fsp_450_01_20260406_20260919_v01.bsp) (67 MB), con cuerpo `-143` y centro Marte (`499`; `4` es el baricentro). Contiene datos reconstruidos y predichos. No se descargó. La prueba TGO se salta con un mensaje que identifica este kernel pendiente.
+TGO se calcula del 20-ago al 19-sep de 2026 (fin exclusivo, 30 días). El archivo local [`em16_tgo_fsp_450_01_20260406_20260919_v01.bsp`](https://naif.jpl.nasa.gov/pub/naif/EXOMARS2016/kernels/spk/em16_tgo_fsp_450_01_20260406_20260919_v01.bsp) (67 MB) contiene la trayectoria mars-céntrica de TGO: cuerpo `-143`, centro Marte (`499`; `4` es el baricentro). Según el `aareadme.txt` de NAIF, este FSP mezcla datos reconstruidos y predichos. Su cobertura, medida con `spkcov`, cubre la ventana usada. El archivo COG `em16_tgo_cog_454_01_20220101_20260919_v01.bsp` describe `-143000` relativo a `-143`; no sustituye la trayectoria mars-céntrica.
 
 ## Horizonte topográfico
 
