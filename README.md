@@ -24,3 +24,9 @@ Los escenarios Opportunity y tormenta de 2007 son valores de referencia, no una 
 
 `de440s.bsp` incluye el baricentro de Marte (NAIF 4), no el centro del planeta (NAIF 499). El archivo `marte_centro_alias.bsp` representa 499 respecto de 4 con posición y velocidad cero entre 2019-01-01 y 2046-01-01, en J2000. Es una aproximación: el centro real se estima a unos 20 cm del baricentro por la influencia de Fobos y Deimos. No se encontró `gm_de440.tpc` en los archivos disponibles para confirmar esa estimación.
 
+
+## Pases de orbitadores
+
+`mars_site.pases.pases` calcula pases completos sobre una ubicación del sitio con el SPK de la nave cargado en SPICE. Omite los pases que ya estaban en curso al inicio del intervalo o siguen en curso al final. `resumen_pases` agrupa el resultado por fecha UTC y suma la duración diaria.
+
+Con los kernels locales del proyecto cargados, `spiceypy.bodn2c` confirma los códigos NAIF usados por el módulo: `MRO` = −74, `MARS ODYSSEY` = −53, `TRACE GAS ORBITER` = −143 y `MARS EXPRESS` = −41. No se descargaron ni cargaron SPK de naves para esta confirmación; la validación de cobertura y pases reales queda pendiente de contar con esos kernels.
