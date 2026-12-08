@@ -1,0 +1,20 @@
+# Mars Site Navigator
+
+Base del Mars Site Navigator de Solaris Core. Este repositorio prepara los kernels SPICE y el paquete Python; todavía no implementa los cálculos de luz solar, visibilidad de la Tierra, polvo ni pases de orbitadores.
+
+## Preparación
+
+Con Python 3.11 o más nuevo y `numpy`, `spiceypy` y `pytest` disponibles:
+
+```powershell
+python scripts/copiar_kernels.py
+python scripts/crear_alias_marte.py
+python -m pytest -q
+```
+
+Los kernels se guardan en `data/kernels/` y no se incluyen en Git. El alias de Marte se genera localmente a partir del baricentro incluido en `de440s.bsp`.
+
+## Aproximaciones
+
+`de440s.bsp` incluye el baricentro de Marte (NAIF 4), no el centro del planeta (NAIF 499). El archivo `marte_centro_alias.bsp` representa 499 respecto de 4 con posición y velocidad cero entre 2019-01-01 y 2046-01-01, en J2000. Es una aproximación: el centro real se estima a unos 20 cm del baricentro por la influencia de Fobos y Deimos. No se encontró `gm_de440.tpc` en los archivos disponibles para confirmar esa estimación.
+

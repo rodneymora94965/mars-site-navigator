@@ -1,0 +1,4 @@
+sitio,latitud_deg,fuente,url,nota
+kourou,5.05,"ESA, Europe's Spaceport: 'latitude 5°3''",https://www.esa.int/Enabling_Support/Space_Transportation/Europe_s_Spaceport/Europe_s_Spaceport2,
+cabo_canaveral,28.583,"Space Launch Complex 41 (SLC-41), coordenadas 28°35'00''N",https://en.wikipedia.org/wiki/LC-41,fuente secundaria; plataforma de Perseverance
+baikonur,45.6,"ESA, Baikonur Cosmodrome: '45.6°N 63.4°E'",https://esa.int/Science_Exploration/Space_Science/Baikonur_Cosmodrome,la misma pagina dice que el complejo esta a unos 370 km del pueblo; valor general del cosmodromo

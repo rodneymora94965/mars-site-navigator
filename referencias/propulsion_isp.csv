@@ -1,0 +1,5 @@
+tecnologia,ejemplo,isp_s,empuje,modelo_de_viaje,fuente,url
+quimica,RL10B-2 (LOX/LH2),465.5,24750 lbf,impulsivo (Lambert + ecuacion del cohete),L3Harris RL10 product page,https://www.l3harris.com/all-capabilities/rl10-engine
+quimica,RL10C-1-1 (LOX/LH2),453.8,23825 lbf,impulsivo (Lambert + ecuacion del cohete),L3Harris RL10 product page,https://www.l3harris.com/all-capabilities/rl10-engine
+nuclear_termica,primera generacion NTP (concepto),900,alto,impulsivo (Lambert + ecuacion del cohete),"Houts et al., NASA AES Nuclear Thermal Propulsion Project (NTRS 20150016540): 'above 900 s'",https://ntrs.nasa.gov/citations/20150016540
+electrica_solar,NEXT-C (ion),4220,25-235 mN,EMPUJE BAJO: no sirve Lambert impulsivo,NASA NEXT-C fact sheet (maximo),https://ntrs.nasa.gov/api/citations/20210024276/downloads/NEXT-C_FactSheet_11_1_21_rev4%20(1).pdf

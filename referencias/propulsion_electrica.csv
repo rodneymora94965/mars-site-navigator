@@ -1,0 +1,7 @@
+dato,valor,fuente,url
+NEXT-C impulso específico máximo,4220 s,NASA NEXT-C fact sheet,https://ntrs.nasa.gov/api/citations/20210024276/downloads/NEXT-C_FactSheet_11_1_21_rev4%20(1).pdf
+NEXT-C empuje,25 a 235 mN,NASA NEXT-C fact sheet,https://ntrs.nasa.gov/api/citations/20210024276/downloads/NEXT-C_FactSheet_11_1_21_rev4%20(1).pdf
+NEXT-C potencia de entrada,0.6 a 7.4 kW,NASA NEXT-C fact sheet,https://ntrs.nasa.gov/api/citations/20210024276/downloads/NEXT-C_FactSheet_11_1_21_rev4%20(1).pdf
+Semieje mayor Tierra,149.598e6 km,NASA NSSDC Mars Fact Sheet,https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html
+Semieje mayor Marte,227.956e6 km,NASA NSSDC Mars Fact Sheet,https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html
+Método de Edelbaum,"Edelbaum, T. N. (1961). Propulsion Requirements for Controllable Satellites. ARS Journal 31(8), 1079-1089. doi:10.2514/8.5723",registro bibliográfico Scilit (texto del artículo no consultado),https://doi.org/10.2514/8.5723
