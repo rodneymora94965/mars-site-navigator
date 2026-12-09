@@ -15,7 +15,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from mars_site.horizonte import factor_vista_cielo, tapado  # noqa: E402
 from mars_site.kernels import cargar  # noqa: E402
-from mars_site.polvo import ESCENARIOS, _componentes  # noqa: E402
+from mars_site.polvo import ESCENARIOS as _ESCENARIOS_FIJOS, _componentes, tau_estacional  # noqa: E402
+
+ESCENARIOS = {
+    **_ESCENARIOS_FIJOS,
+    "estacional_tipico": {
+        "tau": None,
+        "fuente": "Montabone et al. (2015, 2020), climatología de polvo LMD v2.5, año marciano 35 (2019-2021, sin tormenta global), cdodtot × 2,6",
+    },
+}
 from mars_site.resumen import SEGUNDOS_POR_SOL, resumen_por_sol  # noqa: E402
 from mars_site.tierra import _sitio, conjunciones, enlace, horas_tierra_por_sol  # noqa: E402
 
@@ -67,7 +75,7 @@ def _base_sol(lat: float, lon: float):
     return punto, tuple(vertical), tuple(este), tuple(norte)
 
 
-def _luz_y_tierra(et: float, frame, perfil, fvc: float = 1.0):
+def _luz_y_tierra(et: float, frame, perfil, fvc: float = 1.0, tau_sol: float | None = None):
     punto, vertical, este, norte = frame
     sol, _ = spiceypy.spkpos("SUN", et, "IAU_MARS", "LT+S", "MARS")
     hacia_sol = tuple(float(s) - float(p) for s, p in zip(sol, punto))
@@ -84,7 +92,8 @@ def _luz_y_tierra(et: float, frame, perfil, fvc: float = 1.0):
     luces_geo = {}
     luces_mola = {}
     for nombre, escenario in ESCENARIOS.items():
-        componentes = _componentes(irradiancia, cenital, escenario["tau"])
+        tau = escenario["tau"] if escenario["tau"] is not None else tau_sol
+        componentes = _componentes(irradiancia, cenital, tau)
         luces_geo[nombre] = componentes["global_wm2"]
         difusa = componentes["difusa_wm2"] * fvc
         luces_mola[nombre] = (
@@ -136,9 +145,13 @@ def exportar_sitios(generado: str) -> dict[str, Any]:
             luces_mola = {clave: 0.0 for clave in ESCENARIOS}
             visibles_tierra_geo = visibles_tierra_mola = 0
             et_sol = et_inicio + sol * SEGUNDOS_POR_SOL
+            tau_medido = tau_estacional(nombre, geo["ls_grados"])
+            # La tabla de Appelbaum empieza en tau 0,1: valores menores (39 soles de
+            # Phoenix) se suben a 0,1; da un poco menos de luz, del orden de 1 %.
+            tau_sol = max(tau_medido, 0.1)
             for muestra in range(MUESTRAS_POR_SOL):
                 et = et_sol + muestra * segundos_muestra
-                _, tierra_geo, tierra_mola, muestra_geo, muestra_mola = _luz_y_tierra(et, frame, perfil, fvc)
+                _, tierra_geo, tierra_mola, muestra_geo, muestra_mola = _luz_y_tierra(et, frame, perfil, fvc, tau_sol)
                 visibles_tierra_geo += int(tierra_geo)
                 visibles_tierra_mola += int(tierra_mola)
                 for clave in ESCENARIOS:
@@ -151,6 +164,8 @@ def exportar_sitios(generado: str) -> dict[str, Any]:
                 "sol": sol,
                 "fecha_utc": geo["inicio_utc"],
                 "ls_deg": geo["ls_grados"],
+                "tau_estacional": tau_medido,
+                "tau_estacional_usado": tau_sol,
                 "horas_sol_geometrico": geo["horas_sol"],
                 "horas_sol_mola": mola["horas_sol"],
                 "irradiancia_horizontal_geometrica_wm2": geo["irradiancia_horizontal_media_wm2"],

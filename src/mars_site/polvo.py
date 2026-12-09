@@ -21,6 +21,7 @@ from mars_site.sol import sol_local
 
 
 _REFERENCIA = Path(__file__).resolve().parents[2] / "referencias" / "appelbaum_flujo_neto.csv"
+_POLVO_SITIOS = Path(__file__).resolve().parents[2] / "referencias" / "polvo_montabone_sitios.csv"
 _G0_WM2_A_1_UA = 1361.0
 _TAU_MIN = 0.1
 _TAU_MAX = 6.0
@@ -207,3 +208,47 @@ def insolacion_diaria(
         "horas_sol": horas_sol,
     }
 
+
+
+@lru_cache(maxsize=1)
+def _polvo_sitios() -> dict[tuple[int, str], tuple[list[float], list[float]]]:
+    series: dict[tuple[int, str], list[tuple[float, float]]] = {}
+    with _POLVO_SITIOS.open(newline="", encoding="utf-8") as archivo:
+        for fila in csv.DictReader(archivo):
+            clave = (int(fila["ano_marciano"]), fila["sitio"])
+            series.setdefault(clave, []).append(
+                (float(fila["ls_grados"]), float(fila["tau_visible"]))
+            )
+    resultado = {}
+    for clave, puntos in series.items():
+        puntos.sort()
+        resultado[clave] = ([p[0] for p in puntos], [p[1] for p in puntos])
+    return resultado
+
+
+def tau_estacional(sitio: str, ls_grados: float, ano_marciano: int = 35) -> float:
+    """Profundidad óptica visible del polvo para un sitio según la estación.
+
+    Sale de la climatología de Montabone et al. (2015, 2020), mapas diarios
+    "dust scenario" v2.5 de LMD, celda de 3° más cercana, cdodtot × 2,6
+    (referencias/polvo_montabone_sitios.csv, scripts/extraer_polvo.py).
+    Interpola linealmente en Ls, de forma circular. El año 35 (2019-2021) no
+    tuvo tormenta global y se usa como año típico.
+    Limitación medida: en la tormenta de 2018 (año 34) da tau 3,1 en la celda
+    de Opportunity el 10-jun-2018, mientras que el robot midió 10,8; la
+    climatología subestima los picos de las tormentas fuertes.
+    """
+    datos = _polvo_sitios()
+    clave = (int(ano_marciano), sitio)
+    if clave not in datos:
+        raise ValueError(f"no hay polvo estacional para {sitio} en el año {ano_marciano}")
+    eje, taus = datos[clave]
+    ls = float(ls_grados) % 360.0
+    eje_ext = [eje[-1] - 360.0, *eje, eje[0] + 360.0]
+    taus_ext = [taus[-1], *taus, taus[0]]
+    for i in range(len(eje_ext) - 1):
+        if eje_ext[i] <= ls <= eje_ext[i + 1]:
+            ancho = eje_ext[i + 1] - eje_ext[i]
+            f = 0.0 if ancho == 0 else (ls - eje_ext[i]) / ancho
+            return taus_ext[i] + (taus_ext[i + 1] - taus_ext[i]) * f
+    raise ValueError("Ls fuera de rango")

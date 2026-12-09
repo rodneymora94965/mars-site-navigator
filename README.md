@@ -43,3 +43,18 @@ El relieve puede ocultar el Sol o la Tierra en los cálculos de sitio y de luz. 
 `ModeloElevacion.desde_mola` lee las etiquetas PDS3 junto a las teselas MEGDR. Estas declaran enteros MSB signed de 16 bits en metros, 5 632 × 11 520 muestras a 128 px/grado, proyección cilíndrica simple, longitudes este positivas y offsets y límites propios de cada tesela; no declaran factor de escala ni desplazamiento, así que se usan directamente los metros almacenados. Las alturas MOLA son topografía respecto del areoide y se aplican sobre la esfera de radio 3 389 500 m. Esta aproximación esférica introduce un error despreciable en el alcance local de 200 km.
 
 `python scripts/horizontes_reales.py` escribe los perfiles de 0° a 359° en `data/horizontes.json` y los resúmenes anuales T-12 geométricos y con MOLA para Jezero, Gale, Utopia y Phoenix en `data/resumenes_mola.json`.
+
+
+## Polvo según la estación (mejora 18)
+
+`polvo.tau_estacional(sitio, ls)` da la profundidad óptica visible del polvo para Gale, Jezero, Utopia, Phoenix y Opportunity a partir de la climatología de Montabone et al. (Icarus 251:65-95, 2015; JGR Planets, doi:10.1029/2019JE006111, 2020), mapas diarios "dust scenario" v2.5 de LMD (https://www-mars.lmd.jussieu.fr/mars/dust_climatology), licencia CC BY-SA 3.0.
+
+- `scripts/extraer_polvo.py` (necesita scipy) lee `data/polvo/dustscenario_MY34_v2-5.nc` y `MY35`, que no van en git, y escribe `referencias/polvo_montabone_sitios.csv`. Ese CSV derivado conserva la licencia CC BY-SA 3.0.
+- Visible = `cdodtot` (absorción a 9,3 µm, columna total) × 2,6, el factor que indica LMD. Se usa la celda de 3° más cercana.
+- La web usa el año 35 (2019-2021, sin tormenta global) como "año típico". En la web, los valores menores que 0,1 (39 soles en Phoenix) se suben a 0,1 porque ahí empieza la tabla de Appelbaum.
+- Validación: la mediana en la zona de Opportunity es 0,44; JPL dice que el tau habitual ahí es 0,5.
+- **Limitación medida:** el 10-jun-2018 Opportunity midió tau 10,8, y la climatología del año 34 da 3,1 en su celda. Subestima los picos de las tormentas fuertes. Por eso la tormenta se sigue mostrando como escenario fijo (tormenta de 2007, tau 5,5) y no con el año 34.
+
+## Mapa de relieve (mejora 18)
+
+`scripts/mapa_mola.py` genera `web/datos/mapa_mola.png` con el MEGDR de MOLA a 4 píxeles por grado (`data/mola/megt90n000cb.img`, PDS Geosciences Node). Alturas de −8068 m (Hellas) a 21 134 m (Olympus Mons). El sombreado es solo visual.

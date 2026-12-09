@@ -41,7 +41,7 @@
       "url": "https://science.nasa.gov/solar-system/skywatching/"
     }
   ],
-  "generado_utc": "2026-12-08T23:18:33Z",
+  "generado_utc": "2026-12-09T00:18:58Z",
   "periodo": {
     "desde": "2026-01-01",
     "hasta_exclusivo": "2031-01-01",
@@ -70,7 +70,7 @@
       "fecha_utc": "2026-04-01",
       "distancia_ua": 2.295059118122652,
       "minutos_luz": 19.087424652166558,
-      "angulo_sol_tierra_grados": 13.042134934319579
+      "angulo_sol_tierra_grados": 13.042134934319552
     },
     {
       "fecha_utc": "2026-05-01",
@@ -82,13 +82,13 @@
       "fecha_utc": "2026-06-01",
       "distancia_ua": 2.1841284701603128,
       "minutos_luz": 18.16484258537903,
-      "angulo_sol_tierra_grados": 21.561386586636136
+      "angulo_sol_tierra_grados": 21.561386586636157
     },
     {
       "fecha_utc": "2026-07-01",
       "distancia_ua": 2.1065916484060825,
       "minutos_luz": 17.519988502398824,
-      "angulo_sol_tierra_grados": 25.500400527993822
+      "angulo_sol_tierra_grados": 25.500400527993808
     },
     {
       "fecha_utc": "2026-08-01",
@@ -136,13 +136,13 @@
       "fecha_utc": "2027-03-01",
       "distancia_ua": 0.6869769146453627,
       "minutos_luz": 5.713412779883981,
-      "angulo_sol_tierra_grados": 8.10543349217833
+      "angulo_sol_tierra_grados": 8.105433492178376
     },
     {
       "fecha_utc": "2027-04-01",
-      "distancia_ua": 0.8351449476451173,
-      "minutos_luz": 6.945688734525165,
-      "angulo_sol_tierra_grados": 27.494237071665612
+      "distancia_ua": 0.8351449476451172,
+      "minutos_luz": 6.945688734525164,
+      "angulo_sol_tierra_grados": 27.49423707166557
     },
     {
       "fecha_utc": "2027-05-01",
@@ -154,13 +154,13 @@
       "fecha_utc": "2027-06-01",
       "distancia_ua": 1.3316306864230567,
       "minutos_luz": 11.074834713802167,
-      "angulo_sol_tierra_grados": 38.43298400185623
+      "angulo_sol_tierra_grados": 38.43298400185625
     },
     {
       "fecha_utc": "2027-07-01",
-      "distancia_ua": 1.5662817397504007,
-      "minutos_luz": 13.026368016177795,
-      "angulo_sol_tierra_grados": 37.43117543479021
+      "distancia_ua": 1.566281739750401,
+      "minutos_luz": 13.026368016177797,
+      "angulo_sol_tierra_grados": 37.43117543479023
     },
     {
       "fecha_utc": "2027-08-01",
@@ -172,7 +172,7 @@
       "fecha_utc": "2027-09-01",
       "distancia_ua": 1.9456937831542027,
       "minutos_luz": 16.181841761236935,
-      "angulo_sol_tierra_grados": 30.90030726880494
+      "angulo_sol_tierra_grados": 30.900307268804927
     },
     {
       "fecha_utc": "2027-10-01",
@@ -190,13 +190,13 @@
       "fecha_utc": "2027-12-01",
       "distancia_ua": 2.2428529622916304,
       "minutos_luz": 18.653239293743635,
-      "angulo_sol_tierra_grados": 17.39451480411516
+      "angulo_sol_tierra_grados": 17.39451480411518
     },
     {
       "fecha_utc": "2028-01-01",
       "distancia_ua": 2.296242101307453,
       "minutos_luz": 19.097263223306786,
-      "angulo_sol_tierra_grados": 12.508137985197731
+      "angulo_sol_tierra_grados": 12.50813798519776
     },
     {
       "fecha_utc": "2028-02-01",
@@ -206,9 +206,9 @@
     },
     {
       "fecha_utc": "2028-03-01",
-      "distancia_ua": 2.3694108321636214,
-      "minutos_luz": 19.705789002047588,
-      "angulo_sol_tierra_grados": 3.1709182814841523
+      "distancia_ua": 2.369410832163621,
+      "minutos_luz": 19.705789002047585,
+      "angulo_sol_tierra_grados": 3.1709182814839227
     },
     {
       "fecha_utc": "2028-04-01",
@@ -238,49 +238,49 @@
       "fecha_utc": "2028-08-01",
       "distancia_ua": 2.3032873076266065,
       "minutos_luz": 19.155856417579624,
-      "angulo_sol_tierra_grados": 20.362518411155335
+      "angulo_sol_tierra_grados": 20.36251841115537
     },
     {
       "fecha_utc": "2028-09-01",
       "distancia_ua": 2.1837982475559343,
       "minutos_luz": 18.16209620772377,
-      "angulo_sol_tierra_grados": 25.06495547366113
+      "angulo_sol_tierra_grados": 25.06495547366111
     },
     {
       "fecha_utc": "2028-10-01",
-      "distancia_ua": 2.0175653521288437,
-      "minutos_luz": 16.779579373572872,
-      "angulo_sol_tierra_grados": 29.37888120685352
+      "distancia_ua": 2.017565352128844,
+      "minutos_luz": 16.779579373572876,
+      "angulo_sol_tierra_grados": 29.37888120685353
     },
     {
       "fecha_utc": "2028-11-01",
       "distancia_ua": 1.7934251896274618,
-      "minutos_luz": 14.915462484606158,
-      "angulo_sol_tierra_grados": 33.24637491258729
+      "minutos_luz": 14.915462484606156,
+      "angulo_sol_tierra_grados": 33.24637491258728
     },
     {
       "fecha_utc": "2028-12-01",
       "distancia_ua": 1.5327225622902105,
       "minutos_luz": 12.747264847940437,
-      "angulo_sol_tierra_grados": 35.79584365394544
+      "angulo_sol_tierra_grados": 35.795843653945454
     },
     {
       "fecha_utc": "2029-01-01",
       "distancia_ua": 1.2353351708339904,
       "minutos_luz": 10.27396933145361,
-      "angulo_sol_tierra_grados": 35.94162918763226
+      "angulo_sol_tierra_grados": 35.94162918763229
     },
     {
       "fecha_utc": "2029-02-01",
       "distancia_ua": 0.9425442402487411,
       "minutos_luz": 7.838901414355622,
-      "angulo_sol_tierra_grados": 31.000215751511792
+      "angulo_sol_tierra_grados": 31.00021575151178
     },
     {
       "fecha_utc": "2029-03-01",
       "distancia_ua": 0.7327261501327411,
       "minutos_luz": 6.093897569301459,
-      "angulo_sol_tierra_grados": 18.477131453225788
+      "angulo_sol_tierra_grados": 18.477131453225766
     },
     {
       "fecha_utc": "2029-04-01",
@@ -296,15 +296,15 @@
     },
     {
       "fecha_utc": "2029-06-01",
-      "distancia_ua": 0.9452395010408156,
-      "minutos_luz": 7.8613172148378085,
-      "angulo_sol_tierra_grados": 37.47411976756683
+      "distancia_ua": 0.9452395010408158,
+      "minutos_luz": 7.86131721483781,
+      "angulo_sol_tierra_grados": 37.47411976756685
     },
     {
       "fecha_utc": "2029-07-01",
       "distancia_ua": 1.1591065755555028,
       "minutos_luz": 9.639995436302351,
-      "angulo_sol_tierra_grados": 41.00768077126083
+      "angulo_sol_tierra_grados": 41.00768077126082
     },
     {
       "fecha_utc": "2029-08-01",
@@ -346,7 +346,7 @@
       "fecha_utc": "2030-02-01",
       "distancia_ua": 2.193991007111172,
       "minutos_luz": 18.246866804033026,
-      "angulo_sol_tierra_grados": 18.748860234902782
+      "angulo_sol_tierra_grados": 18.748860234902764
     },
     {
       "fecha_utc": "2030-03-01",
@@ -358,7 +358,7 @@
       "fecha_utc": "2030-04-01",
       "distancia_ua": 2.391423720262964,
       "minutos_luz": 19.88886460984129,
-      "angulo_sol_tierra_grados": 9.188296209852561
+      "angulo_sol_tierra_grados": 9.188296209852641
     },
     {
       "fecha_utc": "2030-05-01",
@@ -388,7 +388,7 @@
       "fecha_utc": "2030-09-01",
       "distancia_ua": 2.4355415247073653,
       "minutos_luz": 20.255781201009693,
-      "angulo_sol_tierra_grados": 17.219880018552086
+      "angulo_sol_tierra_grados": 17.21988001855213
     },
     {
       "fecha_utc": "2030-10-01",
@@ -404,9 +404,9 @@
     },
     {
       "fecha_utc": "2030-12-01",
-      "distancia_ua": 1.8572155900503862,
-      "minutos_luz": 15.445991067503877,
-      "angulo_sol_tierra_grados": 31.924619023399085
+      "distancia_ua": 1.8572155900503857,
+      "minutos_luz": 15.445991067503874,
+      "angulo_sol_tierra_grados": 31.92461902339906
     }
   ],
   "validacion_python": {
@@ -416,14 +416,14 @@
       "angulo_sol_tierra_grados": 1.5853879610622705
     },
     "2028-03-01": {
-      "distancia_ua": 2.3694108321636214,
-      "minutos_luz": 19.705789002047588,
-      "angulo_sol_tierra_grados": 3.1709182814841523
+      "distancia_ua": 2.369410832163621,
+      "minutos_luz": 19.705789002047585,
+      "angulo_sol_tierra_grados": 3.1709182814839227
     },
     "2030-12-01": {
-      "distancia_ua": 1.8572155900503862,
-      "minutos_luz": 15.445991067503877,
-      "angulo_sol_tierra_grados": 31.924619023399085
+      "distancia_ua": 1.8572155900503857,
+      "minutos_luz": 15.445991067503874,
+      "angulo_sol_tierra_grados": 31.92461902339906
     }
   },
   "conjunciones": [
@@ -434,8 +434,8 @@
     },
     {
       "fecha": "2028-03-21",
-      "angulo_minimo_grados": 0.5797348490492585,
-      "dias_bajo_3_grados": 38.37420654296875
+      "angulo_minimo_grados": 0.5797348490498871,
+      "dias_bajo_3_grados": 38.374210357666016
     },
     {
       "fecha": "2030-05-25",

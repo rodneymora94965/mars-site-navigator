@@ -33,10 +33,10 @@
     .mapa-layout { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(240px,.8fr); gap:1rem; align-items:center; }
     .mapa-layout>* { min-width:0; }
     #mapa { display:block; width:100%; height:auto; border:1px solid var(--borde); border-radius:10px; background:#070b10; touch-action:manipulation; }
-    #mapa .grilla { stroke:#1b2933; stroke-width:1; }
-    #mapa .punto { fill:var(--naranja); stroke:#fff2; stroke-width:5; cursor:pointer; }
+    #mapa .grilla { stroke:#ffffff26; stroke-width:1; }
+    #mapa .punto { fill:var(--naranja); stroke:#fff8; stroke-width:5; cursor:pointer; }
     #mapa .punto.seleccionado { fill:var(--azul); stroke:#00f0ff44; stroke-width:8; }
-    #mapa text { fill:#aabac6; font:13px system-ui,sans-serif; pointer-events:none; }
+    #mapa text { fill:#f2f5f7; font:13px system-ui,sans-serif; pointer-events:none; paint-order:stroke; stroke:#000a; stroke-width:3px; }
     .sitio-info { color:var(--suave); }
     .sitio-info strong { color:var(--texto); }
     .rejilla-tarjetas { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.75rem; }
@@ -77,7 +77,7 @@
   </style>
 </head>
 <body>
-  <div class="aviso">Herramienta en desarrollo. Validación pendiente (mayo de 2027). Sin atmósfera en la geometría, polvo por escenarios fijos y sin factor de vista del cielo.</div>
+  <div class="aviso">Herramienta en desarrollo. Validación pendiente (mayo de 2027). Sin atmósfera en la geometría; el polvo estacional es de un año típico y subestima las tormentas fuertes; cielo difuso supuesto isotrópico.</div>
   <header>
     <div class="marca"><div class="logo" aria-hidden="true"></div><div><h1>Mars Site Navigator</h1><p class="subtitulo">Luz, relieve y comunicaciones desde la superficie marciana</p></div></div>
     <span class="pill">MARTE · FASE DE VALIDACIÓN</span>
@@ -90,7 +90,8 @@
     <section class="panel">
       <h2>Mapa de sitios</h2>
       <div class="mapa-layout">
-        <svg id="mapa" viewBox="0 0 720 360" role="img" aria-label="Mapa equirectangular simple de Marte con cuatro sitios">
+        <svg id="mapa" viewBox="0 0 720 360" role="img" aria-label="Mapa de relieve de Marte (MOLA) con cuatro sitios">
+          <image href="datos/mapa_mola.png" x="0" y="0" width="720" height="360" preserveAspectRatio="none"/>
           <g class="grilla">
             <path d="M0 90H720M0 180H720M0 270H720M180 0V360M360 0V360M540 0V360" fill="none"/>
           </g>
@@ -138,6 +139,9 @@
         <tr><td>Luz en Viking Lander 1</td><td><a href="https://ntrs.nasa.gov/citations/19890018252">NASA TM-102299</a></td><td>La integración SPICE reproduce las tablas publicadas dentro de −1,7 % a +1,1 %.</td></tr>
         <tr><td>Efemérides y distancia Tierra–Marte</td><td><a href="https://ssd.jpl.nasa.gov/horizons/app.html">JPL Horizons</a></td><td>Posiciones de referencia coinciden hasta 0,0002 km; el enlace Tierra–Marte se valida con tolerancia menor de 1 km.</td></tr>
         <tr><td>Conjunción solar y pausa de comunicaciones</td><td><a href="https://science.nasa.gov/solar-system/skywatching/">NASA · noviembre de 2023</a></td><td>La prueba encuentra cuatro conjunciones entre 2023 y 2030; la pausa publicada sirve como contexto, no como calibración de la geometría.</td></tr>
+        <tr><td>Polvo según la estación</td><td><a href="https://www-mars.lmd.jussieu.fr/mars/dust_climatology">Montabone et al. 2015 y 2020 (LMD, CC BY-SA)</a> · <a href="https://www.jpl.nasa.gov/news/six-things-about-opportunitys-recovery-efforts/">JPL 2018</a></td><td>Mediana en la zona de Opportunity: 0,44 (JPL: “usualmente 0,5”). En la tormenta del 10-jun-2018 da 3,1 contra 10,8 medido: subestima los picos.</td></tr>
+        <tr><td>Cielo tapado por el relieve</td><td>Dozier y Frew 1990 (IEEE TGRS 28:963)</td><td>Pruebas exactas: liso 1; horizonte parejo α da cos²α. Con MOLA: Gale 0,992; Jezero 0,998.</td></tr>
+        <tr><td>Mapa de relieve</td><td><a href="https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg004/">MOLA MEGDR 4 px/grado (PDS)</a></td><td>Alturas de −8068 m (Hellas) a 21 134 m (Olympus Mons).</td></tr>
         <tr><td>Relieve de Jezero</td><td><a href="https://photojournal.jpl.nasa.gov/catalog/PIA26476">NASA PIA26476</a> · <a href="https://www.dlr.de/en/latest/news/2020/03/20200929_perseverance-landing-site-jezero-crater">DLR</a></td><td>Piso MOLA −2.571 m; el máximo del horizonte aparece entre 5 y 30 km en 8 de 8 rumbos.</td></tr>
         <tr><td>Relevo orbital</td><td><a href="https://science.nasa.gov/mars/">NASA · Mars Relay Network</a></td><td>La referencia indica 2–4 pases diarios; la regresión de Jezero queda en el intervalo de aceptación de 1,5–4,5.</td></tr>
       </tbody></table></div>
@@ -199,7 +203,7 @@
       ctx.textAlign="right";ctx.fillText("Luz (W/m²)",w-2,14);ctx.textAlign="left";
       for(let i=0;i<=6;i++){const idx=Math.round((d.length-1)*i/6),x=L+ancho*i/6;ctx.fillText(fechaCorta(d[idx].fecha_utc).replace(" de "," "),Math.max(0,x-24),h-8);}
     }
-const ETIQUETAS={normal_opportunity:"Día normal (zona de Opportunity)",limite_recarga_opportunity:"Límite de recarga de Opportunity",tormenta_2007:"Tormenta de 2007"};const etiqueta=n=>ETIQUETAS[n]||n.replaceAll("_"," ");
+const ETIQUETAS={estacional_tipico:"Según la estación, año típico",normal_opportunity:"Día normal (zona de Opportunity)",limite_recarga_opportunity:"Límite de recarga de Opportunity",tormenta_2007:"Tormenta de 2007"};const etiqueta=n=>ETIQUETAS[n]||n.replaceAll("_"," ");
     function dibujarEnlace() {
       const {ctx,w,h}=prepararCanvas(document.querySelector("#grafica-enlace"));
       const L=50,R=48,T=25,B=34,ancho=w-L-R,alto=h-T-B,m=datosEnlace.muestras;
@@ -247,7 +251,7 @@ const ETIQUETAS={normal_opportunity:"Día normal (zona de Opportunity)",limite_r
         const respuestas=await Promise.all(["sitios.json","enlace.json","pases.json"].map(x=>fetch(`datos/${x}`).then(r=>{if(!r.ok)throw Error(`No se pudo leer datos/${x}`);return r.json();})));
         [datosSitios,datosEnlace,datosPases]=respuestas;
         for(const nombre of Object.keys(datosSitios.sitios)){const o=document.createElement("option");o.value=nombre;o.textContent=nombre;sitioSel.append(o);}
-        for(const [nombre,datos] of Object.entries(datosSitios.escenarios_polvo)){const o=document.createElement("option");o.value=nombre;o.textContent=`${etiqueta(nombre)} (τ = ${numero(datos.tau,1)})`;polvoSel.append(o);}
+        for(const [nombre,datos] of Object.entries(datosSitios.escenarios_polvo)){const o=document.createElement("option");o.value=nombre;o.textContent=datos.tau==null?`${etiqueta(nombre)} (τ variable)`:`${etiqueta(nombre)} (τ = ${numero(datos.tau,1)})`;polvoSel.append(o);}
         sitioSel.addEventListener("change",actualizar);polvoSel.addEventListener("change",actualizar);
         window.addEventListener("resize",()=>{if(datosSitios)actualizar();});actualizar();
       } catch(error) { document.querySelector("main").insertAdjacentHTML("afterbegin",`<p class="panel error">No se pudieron cargar los datos. Abre esta página desde un servidor estático local o publicado. ${error.message}</p>`); }
