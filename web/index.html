@@ -34,7 +34,6 @@
     .mapa-layout>* { min-width:0; }
     #mapa { display:block; width:100%; height:auto; border:1px solid var(--borde); border-radius:10px; background:#070b10; touch-action:manipulation; }
     #mapa .grilla { stroke:#1b2933; stroke-width:1; }
-    #mapa .continente { fill:#111d25; stroke:#263642; stroke-width:1.2; }
     #mapa .punto { fill:var(--naranja); stroke:#fff2; stroke-width:5; cursor:pointer; }
     #mapa .punto.seleccionado { fill:var(--azul); stroke:#00f0ff44; stroke-width:8; }
     #mapa text { fill:#aabac6; font:13px system-ui,sans-serif; pointer-events:none; }
@@ -92,7 +91,6 @@
       <h2>Mapa de sitios</h2>
       <div class="mapa-layout">
         <svg id="mapa" viewBox="0 0 720 360" role="img" aria-label="Mapa equirectangular simple de Marte con cuatro sitios">
-          <path class="continente" d="M65 65l46-22 32 10 15 26 35 8 8 26-23 20-5 31-37 6-10 27-37-3-14-28-29-11-9-34 22-22-8-20z M274 45l45 7 13 20 36 7 18 27-20 22 14 31-26 18-33-12-14 24-35-13-5-31-25-18 10-31 27-15z M474 76l32-20 39 12 10 28 31 14 16 33-26 21-36-10-19 23-31-16-31 3-15-28 18-22z M158 256l42-20 37 12 19 29-20 31-48 5-34-21z M385 255l35-19 48 10 21 27-20 28-54 6-28-23z"/>
           <g class="grilla">
             <path d="M0 90H720M0 180H720M0 270H720M180 0V360M360 0V360M540 0V360" fill="none"/>
           </g>
@@ -198,9 +196,10 @@
       linea(ctx,d.map(x=>x.luz_global_mola_wm2[tau]),paleta.azul,2,false,L,T+alto,ancho,alto,500);
       ctx.fillStyle=paleta.texto;ctx.font="11px system-ui";
       for(let i=0;i<=4;i++){const y=T+alto*i/4;ctx.fillText(numero(500*(4-i)/4,0),w-R+5,y+4);}
-      ctx.fillText("Luz (W/m²)",w-R+2,14);
+      ctx.textAlign="right";ctx.fillText("Luz (W/m²)",w-2,14);ctx.textAlign="left";
       for(let i=0;i<=6;i++){const idx=Math.round((d.length-1)*i/6),x=L+ancho*i/6;ctx.fillText(fechaCorta(d[idx].fecha_utc).replace(" de "," "),Math.max(0,x-24),h-8);}
     }
+const ETIQUETAS={normal_opportunity:"Día normal (zona de Opportunity)",limite_recarga_opportunity:"Límite de recarga de Opportunity",tormenta_2007:"Tormenta de 2007"};const etiqueta=n=>ETIQUETAS[n]||n.replaceAll("_"," ");
     function dibujarEnlace() {
       const {ctx,w,h}=prepararCanvas(document.querySelector("#grafica-enlace"));
       const L=50,R=48,T=25,B=34,ancho=w-L-R,alto=h-T-B,m=datosEnlace.muestras;
@@ -230,9 +229,9 @@
     }
     function actualizar() {
       const nombre=sitioSel.value,s=datosSitios.sitios[nombre],escenario=polvoSel.value,res=s.resumen_por_escenario[escenario];
-      document.querySelector("#sitio-info").innerHTML=`<h3>${nombre}</h3><p><strong>${numero(s.latitud_deg,2)}°</strong> latitud · <strong>${numero(s.longitud_este_deg,2)}°E</strong></p><p>Año marciano desde ${fechaCorta(datosSitios.periodo.inicio_utc)}; muestra un sol de cada ${datosSitios.periodo.paso_soles}. El punto del mapa es seleccionable.</p><p>Horas de Sol con relieve: ${numero(s.resumen_mola.horas_sol_min,1)}–${numero(s.resumen_mola.horas_sol_max,1)} h/sol.<br>Promedio de luz para ${escenario.replaceAll("_"," ")}: ${numero(res.luz_media_wm2,1)} W/m².</p>`;
+      document.querySelector("#sitio-info").innerHTML=`<h3>${nombre}</h3><p><strong>${numero(s.latitud_deg,2)}°</strong> latitud · <strong>${numero(s.longitud_este_deg,2)}°E</strong></p><p>Año marciano desde ${fechaCorta(datosSitios.periodo.inicio_utc)}; muestra un sol de cada ${datosSitios.periodo.paso_soles}. El punto del mapa es seleccionable.</p><p>Horas de Sol con relieve: ${numero(s.resumen_mola.horas_sol_min,1)}–${numero(s.resumen_mola.horas_sol_max,1)} h/sol.<br>Promedio de luz para ${etiqueta(escenario)}: ${numero(res.luz_media_wm2,1)} W/m².</p>`;
       document.querySelector("#luz-media").textContent=`${numero(res.luz_media_wm2,1)} W/m²`;
-      document.querySelector("#luz-nombre").textContent=escenario.replaceAll("_"," ");
+      document.querySelector("#luz-nombre").textContent=etiqueta(escenario);
       document.querySelector("#peor-sol").textContent=`${numero(res.luz_minima_wm2,1)} W/m²`;
       document.querySelector("#peor-fecha").textContent=`sol ${res.sol_peor} · ${fechaCorta(res.fecha_peor_utc.slice(0,10))}`;
       document.querySelector("#soles-sin-sol").textContent=numero(s.resumen_mola.soles_sin_sol,0);
@@ -248,7 +247,7 @@
         const respuestas=await Promise.all(["sitios.json","enlace.json","pases.json"].map(x=>fetch(`datos/${x}`).then(r=>{if(!r.ok)throw Error(`No se pudo leer datos/${x}`);return r.json();})));
         [datosSitios,datosEnlace,datosPases]=respuestas;
         for(const nombre of Object.keys(datosSitios.sitios)){const o=document.createElement("option");o.value=nombre;o.textContent=nombre;sitioSel.append(o);}
-        for(const [nombre,datos] of Object.entries(datosSitios.escenarios_polvo)){const o=document.createElement("option");o.value=nombre;o.textContent=`${nombre.replaceAll("_"," ")} (τ = ${numero(datos.tau,1)})`;polvoSel.append(o);}
+        for(const [nombre,datos] of Object.entries(datosSitios.escenarios_polvo)){const o=document.createElement("option");o.value=nombre;o.textContent=`${etiqueta(nombre)} (τ = ${numero(datos.tau,1)})`;polvoSel.append(o);}
         sitioSel.addEventListener("change",actualizar);polvoSel.addEventListener("change",actualizar);
         window.addEventListener("resize",()=>{if(datosSitios)actualizar();});actualizar();
       } catch(error) { document.querySelector("main").insertAdjacentHTML("afterbegin",`<p class="panel error">No se pudieron cargar los datos. Abre esta página desde un servidor estático local o publicado. ${error.message}</p>`); }
