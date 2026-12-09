@@ -1,6 +1,22 @@
 # Mars Site Navigator
 
-Base del Mars Site Navigator de Solaris Core. Este repositorio prepara los kernels SPICE y el paquete Python; todavía no implementa los cálculos de luz solar, visibilidad de la Tierra, polvo ni pases de orbitadores.
+Herramienta educativa de Solaris Core que calcula, para un sitio de Marte, la luz del Sol (con relieve y polvo), cuándo se ve la Tierra, cuánto tarda la señal y cuándo pasan los orbitadores de relevo. Sitios incluidos: Gale, Jezero, Utopia y Phoenix.
+
+**Estado: en desarrollo. Validación pendiente (mayo de 2027).** Cada módulo tiene pruebas contra fuentes independientes (ver la tabla); el modelo tiene límites que se describen abajo.
+
+Página web: `web/index.html` (estática; los datos están precalculados en `web/datos/`). Comprobación de la página contra Python: `web/prueba.html`.
+
+| Qué se calcula | Se compara contra |
+|---|---|
+| Estaciones (Ls) | The Planetary Society, calendario marciano (17 de 17 fechas en el mismo día) |
+| Horas de Sol | Fórmula independiente de la duración del día (dentro de 0,15 h) |
+| Luz en el suelo con polvo | Appelbaum y Flood, NASA TM-102299, insolación del Viking Lander 1 (dentro de 3 %) |
+| Polvo según la estación | Montabone et al. 2015 y 2020 (LMD); tau habitual de Opportunity según JPL |
+| Distancia y conjunciones | JPL Horizons (menos de 1 km); pausa de comandos de la NASA de nov-2023 |
+| Pases de orbitadores | Órbitas reales de MRO, Odyssey y TGO (NAIF); NASA, 2 a 4 pases por día |
+| Relieve | MOLA (PDS); piso de Jezero contra ESA y DLR |
+
+Proyecto independiente. No está afiliado a la NASA ni respaldado por ella. Licencia MIT para el código; `referencias/polvo_montabone_sitios.csv` es un derivado de datos CC BY-SA 3.0 y conserva esa licencia.
 
 ## Preparación
 
@@ -18,7 +34,7 @@ Los kernels se guardan en `data/kernels/` y no se incluyen en Git. El alias de M
 
 `mars_site.polvo` calcula la luz directa, difusa y global en superficie con la tabla de Appelbaum y Flood para `0,1 ≤ tau ≤ 6`. `directa_horizontal` permite calcular la componente directa fuera de ese rango sin extrapolar la tabla.
 
-Los escenarios Opportunity y tormenta de 2007 son valores de referencia, no una climatología por estación. La variación del polvo con Ls y con el sitio llega en una ficha posterior.
+Los escenarios Opportunity y tormenta de 2007 son valores fijos de referencia. El polvo según la estación está en la sección "Polvo según la estación".
 
 ## Aproximaciones
 
@@ -35,9 +51,9 @@ TGO se calcula del 20-ago al 19-sep de 2026 (fin exclusivo, 30 días). El archiv
 
 ## Horizonte topográfico
 
-`mars_site.horizonte.ModeloElevacion` recibe una grilla equirectangular de alturas en metros sobre una esfera de radio 3 389 500 m. `lat_norte` y `lon_oeste` señalan el centro del píxel superior izquierdo; filas avanzan al sur y columnas al oeste. El perfil calcula la elevación exacta en el plano radial por gran círculos muestreados a la resolución angular de la grilla. Este radio medio es una aproximación y podrá cambiar al incorporar el modelo real de MOLA.
+`mars_site.horizonte.ModeloElevacion` recibe una grilla equirectangular de alturas en metros sobre una esfera de radio 3 389 500 m. `lat_norte` y `lon_oeste` señalan el centro del píxel superior izquierdo; filas avanzan al sur y columnas al oeste. El perfil calcula la elevación exacta en el plano radial por gran círculos muestreados a la resolución angular de la grilla. Con MOLA, las alturas del areoide se ponen sobre esa esfera; a 200 km de alcance el error es despreciable.
 
-El relieve puede ocultar el Sol o la Tierra en los cálculos de sitio y de luz. La luz difusa conserva el supuesto de T-14: no se aplica un factor de vista del cielo, por lo que el sombreado del horizonte afecta la componente directa, no reduce la difusa.
+El relieve puede ocultar el Sol o la Tierra en los cálculos de sitio y de luz. El relieve apaga la luz directa cuando tapa el Sol y reduce la difusa con el factor de vista del cielo (ver abajo).
 
 **Actualización (mejora 18):** la luz difusa ahora se multiplica por el factor de vista del cielo de un suelo horizontal con cielo isotrópico: el promedio en azimut de cos²(h), con h la altura del horizonte (Dozier y Frew, 1990, IEEE TGRS 28(5):963-969, caso de pendiente cero). Con MOLA da 0,99825 en Jezero, 0,99173 en Gale, 0,99998 en Utopia y 0,9999 en Phoenix: el relieve de estos sitios tapa menos del 1 % del cielo. El cielo real de Marte no es isotrópico (el polvo brilla más cerca del Sol), así que esto es una aproximación.
 `ModeloElevacion.desde_mola` lee las etiquetas PDS3 junto a las teselas MEGDR. Estas declaran enteros MSB signed de 16 bits en metros, 5 632 × 11 520 muestras a 128 px/grado, proyección cilíndrica simple, longitudes este positivas y offsets y límites propios de cada tesela; no declaran factor de escala ni desplazamiento, así que se usan directamente los metros almacenados. Las alturas MOLA son topografía respecto del areoide y se aplican sobre la esfera de radio 3 389 500 m. Esta aproximación esférica introduce un error despreciable en el alcance local de 200 km.
