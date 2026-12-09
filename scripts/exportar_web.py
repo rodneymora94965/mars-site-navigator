@@ -13,7 +13,7 @@ import spiceypy
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from mars_site.horizonte import tapado  # noqa: E402
+from mars_site.horizonte import factor_vista_cielo, tapado  # noqa: E402
 from mars_site.kernels import cargar  # noqa: E402
 from mars_site.polvo import ESCENARIOS, _componentes  # noqa: E402
 from mars_site.resumen import SEGUNDOS_POR_SOL, resumen_por_sol  # noqa: E402
@@ -67,7 +67,7 @@ def _base_sol(lat: float, lon: float):
     return punto, tuple(vertical), tuple(este), tuple(norte)
 
 
-def _luz_y_tierra(et: float, frame, perfil):
+def _luz_y_tierra(et: float, frame, perfil, fvc: float = 1.0):
     punto, vertical, este, norte = frame
     sol, _ = spiceypy.spkpos("SUN", et, "IAU_MARS", "LT+S", "MARS")
     hacia_sol = tuple(float(s) - float(p) for s, p in zip(sol, punto))
@@ -86,10 +86,9 @@ def _luz_y_tierra(et: float, frame, perfil):
     for nombre, escenario in ESCENARIOS.items():
         componentes = _componentes(irradiancia, cenital, escenario["tau"])
         luces_geo[nombre] = componentes["global_wm2"]
+        difusa = componentes["difusa_wm2"] * fvc
         luces_mola[nombre] = (
-            componentes["global_wm2"]
-            if visible_sol
-            else componentes["difusa_wm2"]
+            componentes["directa_wm2"] + difusa if visible_sol else difusa
         )
 
     tierra, _ = spiceypy.spkpos("EARTH", et, "IAU_MARS", "LT+S", "MARS")
@@ -126,6 +125,7 @@ def exportar_sitios(generado: str) -> dict[str, Any]:
     for nombre, lat, lon in SITIOS:
         print(f"Exportando {nombre}…", flush=True)
         perfil = perfiles[nombre]["horizonte_deg"]
+        fvc = factor_vista_cielo(perfil)
         frame = _base_sol(lat, lon)
         geometrico = resumenes[nombre]["geometrico"]["soles"]
         real = resumenes[nombre]["real_mola"]["soles"]
@@ -138,7 +138,7 @@ def exportar_sitios(generado: str) -> dict[str, Any]:
             et_sol = et_inicio + sol * SEGUNDOS_POR_SOL
             for muestra in range(MUESTRAS_POR_SOL):
                 et = et_sol + muestra * segundos_muestra
-                _, tierra_geo, tierra_mola, muestra_geo, muestra_mola = _luz_y_tierra(et, frame, perfil)
+                _, tierra_geo, tierra_mola, muestra_geo, muestra_mola = _luz_y_tierra(et, frame, perfil, fvc)
                 visibles_tierra_geo += int(tierra_geo)
                 visibles_tierra_mola += int(tierra_mola)
                 for clave in ESCENARIOS:
@@ -184,6 +184,7 @@ def exportar_sitios(generado: str) -> dict[str, Any]:
         salida["sitios"][nombre] = {
             "latitud_deg": lat,
             "longitud_este_deg": lon,
+            "factor_vista_cielo": fvc,
             "resumen_geometrico": resumenes[nombre]["geometrico"]["resumen"],
             "resumen_mola": resumenes[nombre]["real_mola"]["resumen"],
             "resumen_por_escenario": resumen_por_escenario,

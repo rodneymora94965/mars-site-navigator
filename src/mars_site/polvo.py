@@ -16,7 +16,7 @@ import spiceypy
 import spiceypy
 
 from mars_site.resumen import SEGUNDOS_POR_SOL
-from mars_site.horizonte import tapado
+from mars_site.horizonte import factor_vista_cielo, tapado
 from mars_site.sol import sol_local
 
 
@@ -129,7 +129,11 @@ def luz_superficie(
     albedo: float = 0.1,
     horizonte=None,
 ) -> dict[str, float]:
-    """Calcula luz global, directa y difusa horizontal en W/m²."""
+    """Calcula luz global, directa y difusa horizontal en W/m².
+
+    Con ``horizonte``, el relieve apaga la directa cuando tapa el Sol y la
+    difusa se multiplica por el factor de vista del cielo (cielo isotrópico).
+    """
     tau = _validar_tau(tau)
     geometria = sol_local(lat, lon_este, fecha_utc)
     elevacion = geometria["elevacion_grados"]
@@ -142,12 +146,15 @@ def luz_superficie(
         if horizonte is None
         else not tapado(horizonte, geometria["azimut_grados"], elevacion)
     )
+    if horizonte is not None:
+        cielo["difusa_wm2"] *= factor_vista_cielo(horizonte)
     if not visible:
-        cielo["global_wm2"] = cielo["difusa_wm2"]
         cielo["directa_wm2"] = 0.0
+    cielo["global_wm2"] = cielo["directa_wm2"] + cielo["difusa_wm2"]
     lectura = {**cielo, "cenital_grados": cenital}
     if horizonte is not None:
         lectura["visible"] = visible
+        lectura["factor_vista_cielo"] = factor_vista_cielo(horizonte)
     return lectura
 
 

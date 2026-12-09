@@ -208,3 +208,20 @@ def tapado(perfil: np.ndarray, azimut_grados: float, elevacion_grados: float) ->
     fraccion = posicion - posicion_entera
     horizonte = valores[inferior] + (valores[superior] - valores[inferior]) * fraccion
     return float(elevacion_grados) < horizonte
+
+
+def factor_vista_cielo(perfil) -> float:
+    """Fracción del cielo visible para una superficie horizontal, entre 0 y 1.
+
+    Supone cielo difuso isotrópico. Para un suelo horizontal, el factor es el
+    promedio en azimut de cos²(h), con h la altura del horizonte en ese azimut
+    (Dozier y Frew, 1990, IEEE TGRS 28(5):963-969, ec. para pendiente cero).
+    Las alturas negativas se toman como 0: una superficie horizontal no ve
+    cielo por debajo de su propio plano. Marte liso da 1; un horizonte parejo
+    de altura α da cos²α.
+    """
+    valores = np.asarray(perfil, dtype=float)
+    if valores.ndim != 1 or not valores.size:
+        raise ValueError("perfil debe ser un arreglo unidimensional no vacío")
+    alturas = np.radians(np.clip(valores, 0.0, 90.0))
+    return float(np.mean(np.cos(alturas) ** 2))

@@ -204,3 +204,23 @@ def test_horizonte_opcional_se_aplica_a_sol_resumen_y_tierra():
     assert horas_tierra_por_sol(
         18.4447, 77.45, "2028 MAR 12 00:00:00 UTC", 1, 4, horizonte=perfil
     ) == [0.0]
+
+
+def test_factor_vista_cielo_contra_geometria():
+    """Referencias analíticas (Claude): liso = 1; horizonte parejo α = cos²α."""
+    from mars_site.horizonte import factor_vista_cielo
+    assert factor_vista_cielo(np.full(360, -0.0622)) == 1.0
+    assert math.isclose(factor_vista_cielo(np.full(360, 2.6872)), 0.997801, abs_tol=1e-6)
+    assert math.isclose(factor_vista_cielo(np.full(360, 30.0)), 0.75, abs_tol=1e-12)
+    medio = np.where(np.arange(360) < 180, 30.0, 0.0)
+    assert math.isclose(factor_vista_cielo(medio), 0.875, abs_tol=1e-12)
+
+
+def test_factor_vista_cielo_reduce_solo_la_difusa():
+    perfil = np.full(360, 30.0)
+    sin = luz_superficie(18.4447, 77.45, "2029 MAR 03 06:00:00 UTC", 0.5)
+    con = luz_superficie(18.4447, 77.45, "2029 MAR 03 06:00:00 UTC", 0.5, horizonte=perfil)
+    assert con["visible"] is True
+    assert math.isclose(con["directa_wm2"], sin["directa_wm2"], rel_tol=1e-12)
+    assert math.isclose(con["difusa_wm2"], 0.75 * sin["difusa_wm2"], rel_tol=1e-12)
+    assert math.isclose(con["global_wm2"], con["directa_wm2"] + con["difusa_wm2"], rel_tol=1e-12)
